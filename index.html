@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#181818" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Team Bertassoli · Treino</title>
+  <style>
+    :root {
+      --bg: #121214;
+      --surface: #1C1C1F;
+      --surface-2: #26262A;
+      --border: #323238;
+      --sand: #EAE3D9;
+      --muted: #9E9B95;
+      --accent: #FF4D00;
+      --accent-soft: rgba(255, 77, 0, 0.14);
+      --ok: #22C55E;
+      --ok-soft: rgba(34, 197, 94, 0.15);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--sand);
+      padding-bottom: 110px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 18, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 10px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn-config {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--sand);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      min-width: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+    .workout-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .workout-meta strong { color: var(--sand); font-size: 13px; }
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .card.open { border-color: rgba(255, 77, 0, 0.55); }
+    .card-head {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .order-tag {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .ex-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1.25;
+    }
+    .ex-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .chevron {
+      color: var(--muted);
+      font-size: 14px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .card.open .chevron { transform: rotate(180deg); color: var(--accent); }
+    .card-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .card.open .card-body { display: block; }
+    .obs-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--sand);
+    }
+    .set-grid-head {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr 44px;
+      gap: 8px;
+      margin-top: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+    .set-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .set-badge {
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--surface-2);
+      color: var(--sand);
+    }
+    .set-badge.warmup {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .prep-pill {
+      height: 38px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sand);
+    }
+    input.num-in {
+      width: 100%;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    input.num-in:focus { border-color: var(--accent); }
+    .chk-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .chk-btn.done {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .timer-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 68px;
+      max-width: 536px;
+      margin: 0 auto;
+      background: #1F1F24;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .timer-bar.show { display: flex; }
+    .timer-val { font-size: 20px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .bottom-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(18, 18, 20, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 35;
+    }
+    .btn-finish {
+      width: 100%;
+      max-width: 536px;
+      margin: 0 auto;
+      display: block;
+      height: 46px;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .btn-finish:disabled { opacity: 0.55; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.show { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 16px; }
+    .modal p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .modal input {
+      width: 100%;
+      padding: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #08120B;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 70;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-badge">B</div>
+        <div>
+          <div class="brand-title">Team Bertassoli</div>
+          <div class="brand-sub" id="athleteInfo">Modo Demonstração · Conecte sua planilha</div>
+        </div>
+      </div>
+      <button class="btn-config" onclick="openApiModal()">⚙ Planilha</button>
+    </div>
+    <div class="tabs" id="workoutTabs"></div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <div class="timer-bar" id="timerBar">
+    <div>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;">DESCANSO</div>
+      <div class="timer-val" id="timerDisplay">02:00</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-config" onclick="adjustTimer(15)">+15s</button>
+      <button class="btn-config" onclick="stopTimer()">Pular</button>
+    </div>
+  </div>
+
+  <div class="bottom-cta">
+    <button class="btn-finish" id="btnFinish" onclick="salvarTreino()">CONCLUIR TREINO</button>
+  </div>
+
+  <div class="toast" id="toastMsg">Treino salvo!</div>
+
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal">
+      <h3>Conectar Planilha do Google</h3>
+      <p>Cole abaixo a URL do App da Web gerada no <strong>Extensões &gt; Apps Script &gt; Implantar</strong> da planilha deste aluno.</p>
+      <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button class="btn-config" onclick="closeApiModal()">Cancelar</button>
+        <button class="btn-config" style="background:var(--accent);border-color:var(--accent);color:#fff;" onclick="saveApiUrl()">Salvar e Carregar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEMO_DATA = {
+      ok: true,
+      aluno: "Aluno Exemplo",
+      objetivo: "Hipertrofia",
+      treinos: {
+        A: {
+          id: "A",
+          titulo: "TREINO A",
+          dia: "Segunda",
+          foco: "Peito & Ombros",
+          exercicios: [
+            {
+              rowTreino: 5, rowCargas: 6, ordem: "A1",
+              nome: "Supino Inclinado Máquina", alvo: "Peitoral Superior",
+              preparo: "Aquec. + Reconh.", seriesValidas: 3, reps: "6–9", rir: "RIR 0–1",
+              descansoSeg: 150, obs: "Escápulas retraídas e controle de 2s na excêntrica.",
+              baseAnterior: 80, maiorCarga: 80, sessaoAtiva: 1,
+              ultimaSessao: [{ kg: 80, reps: 8 }, { kg: 80, reps: 7 }, { kg: 75, reps: 8 }]
+            },
+            {
+              rowTreino: 6, rowCargas: 7, ordem: "A2",
+              nome: "Elevação Lateral Halteres", alvo: "Deltóide Lateral",
+              preparo: "Só Reconh. (70%)", seriesValidas: 4, reps: "10–14", rir: "RIR 0",
+              descansoSeg: 90, obs: "Sem balanço de tronco; cotovelo lidera o movimento.",
+              baseAnterior: 16, maiorCarga: 16, sessaoAtiva: 1,
+              ultimaSessao: [{ kg: 16, reps: 12 }, { kg: 16, reps: 11 }, { kg: 14, reps: 13 }, { kg: 14, reps: 12 }]
+            }
+          ]
+        },
+        B: {
+          id: "B",
+          titulo: "TREINO B",
+          dia: "Terça",
+          foco: "Costas & Bíceps",
+          exercicios: [
+            {
+              rowTreino: 19, rowCargas: 18, ordem: "B1",
+              nome: "Puxada Alta Pegada Aberta", alvo: "Costas",
+              preparo: "Aquec. + Reconh.", seriesValidas: 3, reps: "8–11", rir: "RIR 1",
+              descansoSeg: 120, obs: "Deprimir ombros antes de puxar a barra.",
+              baseAnterior: 70, maiorCarga: 70, sessaoAtiva: 1,
+              ultimaSessao: [{ kg: 70, reps: 10 }, { kg: 70, reps: 9 }, { kg: 65, reps: 10 }]
+            }
+          ]
+        }
+      }
+    };
+
+    let state = {
+      apiUrl: new URLSearchParams(location.search).get("api") || localStorage.getItem("tb_api_url") || "",
+      data: DEMO_DATA,
+      activeTab: "A",
+      openCards: { "A-0": true },
+      inputs: {},
+      checked: {},
+      timerInterval: null,
+      timerLeft: 0
+    };
+
+    function roundHalf(val) {
+      return Math.round(val * 2) / 2;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openApiModal() {
+      document.getElementById("apiUrlInput").value = state.apiUrl;
+      document.getElementById("apiModal").classList.add("show");
+    }
+    function closeApiModal() {
+      document.getElementById("apiModal").classList.remove("show");
+    }
+    function saveApiUrl() {
+      const u = document.getElementById("apiUrlInput").value.trim();
+      state.apiUrl = u;
+      localStorage.setItem("tb_api_url", u);
+      closeApiModal();
+      loadFromSheet();
+    }
+
+    async function loadFromSheet() {
+      if (!state.apiUrl) {
+        render();
+        return;
+      }
+      try {
+        document.getElementById("athleteInfo").textContent = "Sincronizando planilha...";
+        const res = await fetch(state.apiUrl);
+        const json = await res.json();
+        if (json && json.ok && json.treinos) {
+          state.data = json;
+          const keys = Object.keys(json.treinos);
+          if (keys.length && !json.treinos[state.activeTab]) state.activeTab = keys[0];
+          state.openCards = {};
+          state.openCards[`${state.activeTab}-0`] = true;
+          render();
+          showToast("Ficha atualizada!");
+        }
+      } catch (err) {
+        document.getElementById("athleteInfo").textContent = "Erro ao ler API · Verifique URL";
+      }
+    }
+
+    function toggleCard(key) {
+      state.openCards[key] = !state.openCards[key];
+      render();
+    }
+
+    function getMaxLoadForEx(ex) {
+      let max = Number(ex.maiorCarga) || Number(ex.baseAnterior) || 0;
+      for (let s = 0; s < ex.seriesValidas; s++) {
+        const k = `${ex.rowCargas}-${s}`;
+        const typed = state.inputs[k] && Number(state.inputs[k].kg);
+        if (typed && typed > max) max = typed;
+      }
+      return max;
+    }
+
+    function onInputChange(rowCargas, setIdx, field, value) {
+      const k = `${rowCargas}-${setIdx}`;
+      if (!state.inputs[k]) state.inputs[k] = { kg: "", reps: "" };
+      state.inputs[k][field] = value;
+      if (field === "kg") render(); // atualiza 50%/70% em tempo real
+    }
+
+    function toggleCheck(key, restSeg) {
+      state.checked[key] = !state.checked[key];
+      if (state.checked[key] && restSeg > 0) {
+        startTimer(restSeg);
+      }
+      render();
+    }
+
+    function startTimer(sec) {
+      clearInterval(state.timerInterval);
+      state.timerLeft = sec;
+      document.getElementById("timerBar").classList.add("show");
+      updateTimerText();
+      state.timerInterval = setInterval(() => {
+        state.timerLeft--;
+        if (state.timerLeft <= 0) {
+          stopTimer();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          showToast("Descanso finalizado!");
+        } else {
+          updateTimerText();
+        }
+      }, 1000);
+    }
+
+    function adjustTimer(delta) {
+      state.timerLeft = Math.max(0, state.timerLeft + delta);
+      updateTimerText();
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerInterval);
+      document.getElementById("timerBar").classList.remove("show");
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(state.timerLeft / 60)).padStart(2, "0");
+      const s = String(state.timerLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function render() {
+      const d = state.data;
+      document.getElementById("athleteInfo").textContent = `${d.aluno} · ${d.objetivo}`;
+
+      const tabsEl = document.getElementById("workoutTabs");
+      const workoutKeys = Object.keys(d.treinos);
+      tabsEl.innerHTML = workoutKeys.map(k => `
+        <button class="tab-btn ${k === state.activeTab ? "active" : ""}" onclick="state.activeTab='${k}';render()">
+          ${d.treinos[k].titulo}
+        </button>
+      `).join("");
+
+      const w = d.treinos[state.activeTab];
+      if (!w) {
+        document.getElementById("appMain").innerHTML = `<p style="color:var(--muted);text-align:center;">Nenhum exercício cadastrado neste treino.</p>`;
+        return;
+      }
+
+      const sessaoAtual = (w.exercicios[0] && w.exercicios[0].sessaoAtiva) || 1;
+
+      let html = `
+        <div class="workout-meta">
+          <div>
+            <strong>${w.titulo}${w.dia ? " · " + w.dia : ""}</strong>
+            <div style="color:var(--muted);margin-top:2px;">${w.foco || "Prescrição ativa"}</div>
+          </div>
+          <span class="pill">${w.exercicios.length} exercícios</span>
+        </div>
+      `;
+
+      w.exercicios.forEach((ex, idx) => {
+        const cardKey = `${w.id}-${idx}`;
+        const isOpen = !!state.openCards[cardKey];
+        const maxKg = getMaxLoadForEx(ex);
+        const kg50 = maxKg > 0 ? roundHalf(maxKg * 0.5) + " kg" : "50%";
+        const kg70 = maxKg > 0 ? roundHalf(maxKg * 0.7) + " kg" : "70%";
+
+        const showW = ex.preparo === "Aquec. + Reconh." || ex.preparo === "Só Aquec. (50%)";
+        const showFd = ex.preparo === "Aquec. + Reconh." || ex.preparo === "Só Reconh. (70%)";
+
+        let setsHtml = "";
+        if (showW) {
+          const chkW = !!state.checked[`${ex.rowCargas}-W`];
+          setsHtml += `
+            <div class="set-row">
+              <div class="set-badge warmup">W</div>
+              <div class="prep-pill">${kg50}</div>
+              <div class="prep-pill">8–12 reps</div>
+              <button class="chk-btn ${chkW ? "done" : ""}" onclick="toggleCheck('${ex.rowCargas}-W', 60)">✓</button>
+            </div>
+          `;
+        }
+        if (showFd) {
+          const chkFd = !!state.checked[`${ex.rowCargas}-Fd`];
+          setsHtml += `
+            <div class="set-row">
+              <div class="set-badge warmup">Fd</div>
+              <div class="prep-pill">${kg70}</div>
+              <div class="prep-pill">3–5 reps</div>
+              <button class="chk-btn ${chkFd ? "done" : ""}" onclick="toggleCheck('${ex.rowCargas}-Fd', 90)">✓</button>
+            </div>
+          `;
+        }
+
+        for (let s = 0; s < ex.seriesValidas; s++) {
+          const k = `${ex.rowCargas}-${s}`;
+          const cur = state.inputs[k] || { kg: "", reps: "" };
+          const refSet = ex.ultimaSessao && ex.ultimaSessao[s] ? ex.ultimaSessao[s] : null;
+          const phKg = refSet && refSet.kg !== "" ? refSet.kg : (ex.baseAnterior || "kg");
+          const phRp = refSet && refSet.reps !== "" ? refSet.reps : ex.reps;
+          const isDone = !!state.checked[k];
+
+          setsHtml += `
+            <div class="set-row">
+              <div class="set-badge">${s + 1}</div>
+              <input class="num-in" type="number" inputmode="decimal" step="0.5"
+                     placeholder="${phKg}" value="${cur.kg}"
+                     onchange="onInputChange(${ex.rowCargas}, ${s}, 'kg', this.value)" />
+              <input class="num-in" type="number" inputmode="numeric"
+                     placeholder="${phRp}" value="${cur.reps}"
+                     onchange="onInputChange(${ex.rowCargas}, ${s}, 'reps', this.value)" />
+              <button class="chk-btn ${isDone ? "done" : ""}" onclick="toggleCheck('${k}', ${ex.descansoSeg})">✓</button>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="card ${isOpen ? "open" : ""}">
+            <div class="card-head" onclick="toggleCard('${cardKey}')">
+              <div class="card-left">
+                <span class="order-tag">${ex.ordem}</span>
+                <div>
+                  <div class="ex-name">${ex.nome}</div>
+                  <div class="ex-sub">${ex.seriesValidas} séries × ${ex.reps} · ${ex.rir} · ${Math.round(ex.descansoSeg / 60)} min</div>
+                </div>
+              </div>
+              <span class="chevron">▼</span>
+            </div>
+            <div class="card-body">
+              ${ex.obs ? `<div class="obs-box">${ex.obs}</div>` : ""}
+              <div class="set-grid-head">
+                <div>SÉRIE</div>
+                <div>CARGA (kg)</div>
+                <div>REPS</div>
+                <div>OK</div>
+              </div>
+              ${setsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("appMain").innerHTML = html;
+      document.getElementById("btnFinish").dataset.sessao = sessaoAtual;
+    }
+
+    async function salvarTreino() {
+      const w = state.data.treinos[state.activeTab];
+      if (!w) return;
+      const sessaoNum = Number(document.getElementById("btnFinish").dataset.sessao) || 1;
+
+      const registros = w.exercicios.map(ex => {
+        const sets = [];
+        for (let s = 0; s < ex.seriesValidas; s++) {
+          const k = `${ex.rowCargas}-${s}`;
+          const cur = state.inputs[k] || { kg: "", reps: "" };
+          sets.push({ kg: cur.kg, reps: cur.reps });
+        }
+        return { rowCargas: ex.rowCargas, sets: sets };
+      });
+
+      if (!state.apiUrl) {
+        showToast("Modo Demo: treino registrado localmente!");
+        return;
+      }
+
+      const btn = document.getElementById("btnFinish");
+      btn.disabled = true;
+      btn.textContent = "SALVANDO...";
+
+      try {
+        await fetch(state.apiUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            treinoId: w.id,
+            sessaoNum: sessaoNum,
+            registros: registros
+          })
+        });
+        showToast("Treino salvo na planilha!");
+        state.inputs = {};
+        state.checked = {};
+        setTimeout(() => loadFromSheet(), 1200);
+      } catch (err) {
+        showToast("Falha ao enviar · Tente novamente");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "CONCLUIR TREINO";
+      }
+    }
+
+    if (state.apiUrl) {
+      loadFromSheet();
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
