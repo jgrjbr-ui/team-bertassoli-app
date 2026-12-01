@@ -3,52 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#181818" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Team Bertassoli · Treino</title>
+  <meta name="theme-color" content="#111113" />
+  <title>Team Bertassoli · Ficha de Treino</title>
   <style>
     :root {
-      --bg: #121214;
-      --surface: #1C1C1F;
-      --surface-2: #26262A;
-      --border: #323238;
-      --sand: #EAE3D9;
-      --muted: #9E9B95;
-      --accent: #FF4D00;
-      --accent-soft: rgba(255, 77, 0, 0.14);
-      --ok: #22C55E;
-      --ok-soft: rgba(34, 197, 94, 0.15);
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --border: #2e2e34;
+      --accent: #ff5a1f;
+      --accent-soft: rgba(255, 90, 31, 0.14);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --success: #22c55e;
+      --radius: 14px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--sand);
-      padding-bottom: 110px;
+      color: var(--text);
+      padding-bottom: 92px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(18, 18, 20, 0.94);
+      background: rgba(17, 17, 19, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px 10px;
+      padding: 12px 16px 10px;
     }
-    .top-row {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .brand-badge {
+    .logo-badge {
       width: 34px;
       height: 34px;
       border-radius: 9px;
@@ -58,24 +59,25 @@
       font-size: 18px;
       display: grid;
       place-items: center;
-      letter-spacing: -0.5px;
+      flex-shrink: 0;
     }
     .brand-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.4px;
-      text-transform: uppercase;
+      line-height: 1.15;
     }
     .brand-sub {
       font-size: 12px;
       color: var(--muted);
+      margin-top: 2px;
     }
     .btn-config {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--sand);
+      color: var(--text);
+      border-radius: 10px;
       padding: 7px 11px;
-      border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -83,24 +85,24 @@
     .tabs {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
       overflow-x: auto;
       scrollbar-width: none;
+      padding-bottom: 2px;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 1;
-      min-width: 78px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 10px;
+      flex: 0 0 auto;
+      min-width: 96px;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
+      transition: 0.15s ease;
     }
     .tab-btn.active {
       background: var(--accent);
@@ -108,648 +110,610 @@
       color: #fff;
     }
     main {
-      max-width: 560px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 14px 14px 24px;
     }
-    .workout-meta {
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 12px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    }
+    .session-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .session-foco {
       font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
     }
-    .workout-meta strong { color: var(--sand); font-size: 13px; }
-    .pill {
+    .week-selector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 9px;
+      border: 1px solid rgba(255, 90, 31, 0.45);
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 11px;
+      padding: 4px 10px;
     }
-    .card {
+    .week-selector select {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+    }
+    .week-selector select option {
+      background: #18181b;
+      color: #fff;
+    }
+    .ex-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       margin-bottom: 10px;
       overflow: hidden;
       transition: border-color 0.15s ease;
     }
-    .card.open { border-color: rgba(255, 77, 0, 0.55); }
-    .card-head {
+    .ex-card.open {
+      border-color: rgba(255, 90, 31, 0.7);
+    }
+    .ex-header {
       padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
     }
-    .card-left {
+    .ex-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
-    .order-tag {
-      background: var(--surface-2);
+    .order-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 800;
       font-size: 12px;
-      padding: 6px 8px;
-      border-radius: 8px;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
     .ex-name {
       font-size: 15px;
       font-weight: 700;
-      color: var(--sand);
       line-height: 1.25;
+      word-break: break-word;
     }
-    .ex-sub {
+    .ex-meta {
       font-size: 12px;
       color: var(--muted);
       margin-top: 3px;
     }
     .chevron {
       color: var(--muted);
-      font-size: 14px;
-      transition: transform 0.2s ease;
+      font-size: 12px;
+      transition: transform 0.15s ease;
       flex-shrink: 0;
     }
-    .card.open .chevron { transform: rotate(180deg); color: var(--accent); }
-    .card-body {
+    .ex-card.open .chevron {
+      color: var(--accent);
+      transform: rotate(180deg);
+    }
+    .ex-body {
       display: none;
       padding: 0 14px 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
-    .card.open .card-body { display: block; }
-    .obs-box {
-      margin-top: 10px;
-      padding: 8px 10px;
+    .ex-card.open .ex-body {
+      display: block;
+    }
+    .warmup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .pill {
       background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+    .obs-box {
+      background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid var(--accent);
+      padding: 7px 10px;
       border-radius: 6px;
       font-size: 12px;
-      color: var(--sand);
-    }
-    .set-grid-head {
-      display: grid;
-      grid-template-columns: 44px 1fr 1fr 44px;
-      gap: 8px;
-      margin-top: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-    }
-    .set-row {
-      display: grid;
-      grid-template-columns: 44px 1fr 1fr 44px;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .set-badge {
-      height: 38px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 12px;
-      background: var(--surface-2);
-      color: var(--sand);
-    }
-    .set-badge.warmup {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .prep-pill {
-      height: 38px;
-      background: var(--surface-2);
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--sand);
-    }
-    input.num-in {
-      width: 100%;
-      height: 40px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-    input.num-in:focus { border-color: var(--accent); }
-    .chk-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .chk-btn.done {
-      background: var(--ok-soft);
-      border-color: var(--ok);
-      color: var(--ok);
-    }
-    .timer-bar {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 68px;
-      max-width: 536px;
-      margin: 0 auto;
-      background: #1F1F24;
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 40;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    }
-    .timer-bar.show { display: flex; }
-    .timer-val { font-size: 20px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .bottom-cta {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(18, 18, 20, 0.96);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 35;
-    }
-    .btn-finish {
-      width: 100%;
-      max-width: 536px;
-      margin: 0 auto;
-      display: block;
-      height: 46px;
-      background: var(--accent);
-      border: none;
-      border-radius: 12px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-    }
-    .btn-finish:disabled { opacity: 0.55; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-backdrop.show { display: grid; }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .modal h3 { margin: 0 0 8px; font-size: 16px; }
-    .modal p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
-    .modal input {
-      width: 100%;
-      padding: 11px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 13px;
+      color: #d1d5db;
       margin-bottom: 12px;
     }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ok);
-      color: #08120B;
+    .sets-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .sets-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .btn-pull {
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sets-grid-head, .set-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 40px;
+      gap: 8px;
+      align-items: center;
+    }
+    .sets-grid-head {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .set-row {
+      margin-bottom: 8px;
+    }
+    .set-num {
+      height: 40px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
       font-weight: 800;
       font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      display: none;
-      z-index: 70;
     }
-    .toast.show { display: block; }
+    .set-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+    .set-input:focus {
+      border-color: var(--accent);
+    }
+    .btn-check {
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-check.done {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(17, 17, 19, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-save {
+      width: 100%;
+      max-width: 680px;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    .btn-save:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .evo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .evo-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+    .evo-row strong { color: var(--text); }
+    .center-msg {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="top-row">
+    <div class="top-bar">
       <div class="brand">
-        <div class="brand-badge">B</div>
+        <div class="logo-badge">B</div>
         <div>
-          <div class="brand-title">Team Bertassoli</div>
-          <div class="brand-sub" id="athleteInfo">Modo Demonstração · Conecte sua planilha</div>
+          <div class="brand-title">TEAM BERTASSOLI</div>
+          <div class="brand-sub" id="subHeader">Carregando ficha...</div>
         </div>
       </div>
-      <button class="btn-config" onclick="openApiModal()">⚙ Planilha</button>
+      <button class="btn-config" onclick="copiarLink()">⚙ Link</button>
     </div>
-    <div class="tabs" id="workoutTabs"></div>
+    <div class="tabs" id="tabsBar"></div>
   </header>
 
-  <main id="appMain"></main>
+  <main id="appMain">
+    <div class="center-msg">Conectando com a planilha do aluno...</div>
+  </main>
 
-  <div class="timer-bar" id="timerBar">
-    <div>
-      <div style="font-size:11px;color:var(--muted);font-weight:700;">DESCANSO</div>
-      <div class="timer-val" id="timerDisplay">02:00</div>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button class="btn-config" onclick="adjustTimer(15)">+15s</button>
-      <button class="btn-config" onclick="stopTimer()">Pular</button>
-    </div>
+  <div class="footer-bar" id="footerBar" style="display:none;">
+    <button class="btn-save" id="btnSave" onclick="salvarSemana()">SALVAR SEMANA NA FICHA</button>
   </div>
 
-  <div class="bottom-cta">
-    <button class="btn-finish" id="btnFinish" onclick="salvarTreino()">CONCLUIR TREINO</button>
-  </div>
-
-  <div class="toast" id="toastMsg">Treino salvo!</div>
-
-  <div class="modal-backdrop" id="apiModal">
-    <div class="modal">
-      <h3>Conectar Planilha do Google</h3>
-      <p>Cole abaixo a URL do App da Web gerada no <strong>Extensões &gt; Apps Script &gt; Implantar</strong> da planilha deste aluno.</p>
-      <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-      <div class="modal-actions">
-        <button class="btn-config" onclick="closeApiModal()">Cancelar</button>
-        <button class="btn-config" style="background:var(--accent);border-color:var(--accent);color:#fff;" onclick="saveApiUrl()">Salvar e Carregar</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const DEMO_DATA = {
-      ok: true,
-      aluno: "Aluno Exemplo",
-      objetivo: "Hipertrofia",
-      treinos: {
-        A: {
-          id: "A",
-          titulo: "TREINO A",
-          dia: "Segunda",
-          foco: "Peito & Ombros",
-          exercicios: [
-            {
-              rowTreino: 5, rowCargas: 6, ordem: "A1",
-              nome: "Supino Inclinado Máquina", alvo: "Peitoral Superior",
-              preparo: "Aquec. + Reconh.", seriesValidas: 3, reps: "6–9", rir: "RIR 0–1",
-              descansoSeg: 150, obs: "Escápulas retraídas e controle de 2s na excêntrica.",
-              baseAnterior: 80, maiorCarga: 80, sessaoAtiva: 1,
-              ultimaSessao: [{ kg: 80, reps: 8 }, { kg: 80, reps: 7 }, { kg: 75, reps: 8 }]
-            },
-            {
-              rowTreino: 6, rowCargas: 7, ordem: "A2",
-              nome: "Elevação Lateral Halteres", alvo: "Deltóide Lateral",
-              preparo: "Só Reconh. (70%)", seriesValidas: 4, reps: "10–14", rir: "RIR 0",
-              descansoSeg: 90, obs: "Sem balanço de tronco; cotovelo lidera o movimento.",
-              baseAnterior: 16, maiorCarga: 16, sessaoAtiva: 1,
-              ultimaSessao: [{ kg: 16, reps: 12 }, { kg: 16, reps: 11 }, { kg: 14, reps: 13 }, { kg: 14, reps: 12 }]
-            }
-          ]
-        },
-        B: {
-          id: "B",
-          titulo: "TREINO B",
-          dia: "Terça",
-          foco: "Costas & Bíceps",
-          exercicios: [
-            {
-              rowTreino: 19, rowCargas: 18, ordem: "B1",
-              nome: "Puxada Alta Pegada Aberta", alvo: "Costas",
-              preparo: "Aquec. + Reconh.", seriesValidas: 3, reps: "8–11", rir: "RIR 1",
-              descansoSeg: 120, obs: "Deprimir ombros antes de puxar a barra.",
-              baseAnterior: 70, maiorCarga: 70, sessaoAtiva: 1,
-              ultimaSessao: [{ kg: 70, reps: 10 }, { kg: 70, reps: 9 }, { kg: 65, reps: 10 }]
-            }
-          ]
-        }
-      }
-    };
+    const params = new URLSearchParams(window.location.search);
+    const API_URL = params.get('api') || '';
+    const SHEET_ID = params.get('id') || '';
 
     let state = {
-      apiUrl: new URLSearchParams(location.search).get("api") || localStorage.getItem("tb_api_url") || "",
-      data: DEMO_DATA,
-      activeTab: "A",
-      openCards: { "A-0": true },
-      inputs: {},
-      checked: {},
-      timerInterval: null,
-      timerLeft: 0
+      data: null,
+      activeTab: 'A',
+      semana: 1,
+      openCards: {},
+      checkedSets: {}
     };
 
-    function roundHalf(val) {
-      return Math.round(val * 2) / 2;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toastMsg");
+    function showToast(msg, ms = 3200) {
+      const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, ms);
     }
 
-    function openApiModal() {
-      document.getElementById("apiUrlInput").value = state.apiUrl;
-      document.getElementById("apiModal").classList.add("show");
-    }
-    function closeApiModal() {
-      document.getElementById("apiModal").classList.remove("show");
-    }
-    function saveApiUrl() {
-      const u = document.getElementById("apiUrlInput").value.trim();
-      state.apiUrl = u;
-      localStorage.setItem("tb_api_url", u);
-      closeApiModal();
-      loadFromSheet();
+    function copiarLink() {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast('Link da ficha copiado!');
     }
 
-    async function loadFromSheet() {
-      if (!state.apiUrl) {
-        render();
+    function formatRepsDisplay(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      // Proteção extra no front-end caso venha Date serializada
+      const m = s.match(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Za-z]{3})\s+(\d{1,2})\s+\d{4}/);
+      if (m) {
+        const meses = { Jan:1, Feb:2, Mar:3, Apr:4, May:5, Jun:6, Jul:7, Aug:8, Sep:9, Oct:10, Nov:11, Dec:12 };
+        return parseInt(m[2], 10) + '–' + (meses[m[1]] || 1);
+      }
+      return s;
+    }
+
+    function formatDescansoDisplay(val) {
+      if (val === null || val === undefined || val === '') return '2';
+      const n = parseFloat(String(val).replace(',', '.'));
+      if (!isNaN(n)) {
+        if (n > 60) return '2';
+        return String(Math.round(n * 10) / 10);
+      }
+      return String(val).trim();
+    }
+
+    async function carregarFicha() {
+      if (!API_URL || !SHEET_ID) {
+        document.getElementById('appMain').innerHTML =
+          '<div class="center-msg">Link incompleto. Abra o link gerado na coluna <strong>S</strong> da Planilha de Gestão.</div>';
         return;
       }
       try {
-        document.getElementById("athleteInfo").textContent = "Sincronizando planilha...";
-        const res = await fetch(state.apiUrl);
+        const res = await fetch(`${API_URL}?id=${encodeURIComponent(SHEET_ID)}`);
         const json = await res.json();
-        if (json && json.ok && json.treinos) {
-          state.data = json;
-          const keys = Object.keys(json.treinos);
-          if (keys.length && !json.treinos[state.activeTab]) state.activeTab = keys[0];
-          state.openCards = {};
-          state.openCards[`${state.activeTab}-0`] = true;
-          render();
-          showToast("Ficha atualizada!");
+        if (!json.ok) throw new Error(json.error || 'Erro ao ler planilha.');
+
+        state.data = json;
+        state.semana = json.semanaAtiva || 1;
+        if (json.treinos && json.treinos.length > 0) {
+          state.activeTab = json.treinos[0].letra;
+          if (json.treinos[0].exercicios.length > 0) {
+            state.openCards[json.treinos[0].exercicios[0].ordem] = true;
+          }
         }
+        document.getElementById('subHeader').textContent = `${json.aluno} · ${json.objetivo}`;
+        render();
       } catch (err) {
-        document.getElementById("athleteInfo").textContent = "Erro ao ler API · Verifique URL";
+        document.getElementById('appMain').innerHTML =
+          `<div class="center-msg">Erro ao carregar ficha:<br><br><strong>${err.message}</strong></div>`;
       }
-    }
-
-    function toggleCard(key) {
-      state.openCards[key] = !state.openCards[key];
-      render();
-    }
-
-    function getMaxLoadForEx(ex) {
-      let max = Number(ex.maiorCarga) || Number(ex.baseAnterior) || 0;
-      for (let s = 0; s < ex.seriesValidas; s++) {
-        const k = `${ex.rowCargas}-${s}`;
-        const typed = state.inputs[k] && Number(state.inputs[k].kg);
-        if (typed && typed > max) max = typed;
-      }
-      return max;
-    }
-
-    function onInputChange(rowCargas, setIdx, field, value) {
-      const k = `${rowCargas}-${setIdx}`;
-      if (!state.inputs[k]) state.inputs[k] = { kg: "", reps: "" };
-      state.inputs[k][field] = value;
-      if (field === "kg") render(); // atualiza 50%/70% em tempo real
-    }
-
-    function toggleCheck(key, restSeg) {
-      state.checked[key] = !state.checked[key];
-      if (state.checked[key] && restSeg > 0) {
-        startTimer(restSeg);
-      }
-      render();
-    }
-
-    function startTimer(sec) {
-      clearInterval(state.timerInterval);
-      state.timerLeft = sec;
-      document.getElementById("timerBar").classList.add("show");
-      updateTimerText();
-      state.timerInterval = setInterval(() => {
-        state.timerLeft--;
-        if (state.timerLeft <= 0) {
-          stopTimer();
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-          showToast("Descanso finalizado!");
-        } else {
-          updateTimerText();
-        }
-      }, 1000);
-    }
-
-    function adjustTimer(delta) {
-      state.timerLeft = Math.max(0, state.timerLeft + delta);
-      updateTimerText();
-    }
-
-    function stopTimer() {
-      clearInterval(state.timerInterval);
-      document.getElementById("timerBar").classList.remove("show");
-    }
-
-    function updateTimerText() {
-      const m = String(Math.floor(state.timerLeft / 60)).padStart(2, "0");
-      const s = String(state.timerLeft % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
     }
 
     function render() {
-      const d = state.data;
-      document.getElementById("athleteInfo").textContent = `${d.aluno} · ${d.objetivo}`;
+      const data = state.data;
+      if (!data) return;
 
-      const tabsEl = document.getElementById("workoutTabs");
-      const workoutKeys = Object.keys(d.treinos);
-      tabsEl.innerHTML = workoutKeys.map(k => `
-        <button class="tab-btn ${k === state.activeTab ? "active" : ""}" onclick="state.activeTab='${k}';render()">
-          ${d.treinos[k].titulo}
-        </button>
-      `).join("");
+      // Renderiza abas dinâmicas para todos os treinos ativos (A..F) + EVOLUÇÃO
+      const tabsBar = document.getElementById('tabsBar');
+      let tabsHtml = '';
+      data.treinos.forEach(t => {
+        const act = state.activeTab === t.letra ? 'active' : '';
+        tabsHtml += `<button class="tab-btn ${act}" onclick="mudarAba('${t.letra}')">${t.titulo}</button>`;
+      });
+      tabsHtml += `<button class="tab-btn ${state.activeTab === 'EVO' ? 'active' : ''}" onclick="mudarAba('EVO')">EVOLUÇÃO</button>`;
+      tabsBar.innerHTML = tabsHtml;
 
-      const w = d.treinos[state.activeTab];
-      if (!w) {
-        document.getElementById("appMain").innerHTML = `<p style="color:var(--muted);text-align:center;">Nenhum exercício cadastrado neste treino.</p>`;
+      const main = document.getElementById('appMain');
+      const footer = document.getElementById('footerBar');
+
+      if (state.activeTab === 'EVO') {
+        footer.style.display = 'none';
+        renderEvolucao(main, data);
         return;
       }
 
-      const sessaoAtual = (w.exercicios[0] && w.exercicios[0].sessaoAtiva) || 1;
+      const treino = data.treinos.find(t => t.letra === state.activeTab) || data.treinos[0];
+      if (!treino) {
+        footer.style.display = 'none';
+        main.innerHTML = '<div class="center-msg">Nenhum exercício cadastrado nesta ficha ainda.</div>';
+        return;
+      }
+
+      footer.style.display = 'flex';
+      const diaTxt = treino.dia ? ` · ${treino.dia}` : '';
 
       let html = `
-        <div class="workout-meta">
+        <div class="session-card">
           <div>
-            <strong>${w.titulo}${w.dia ? " · " + w.dia : ""}</strong>
-            <div style="color:var(--muted);margin-top:2px;">${w.foco || "Prescrição ativa"}</div>
+            <div class="session-title">${treino.titulo}${diaTxt}</div>
+            <div class="session-foco">${treino.foco || data.objetivo}</div>
           </div>
-          <span class="pill">${w.exercicios.length} exercícios</span>
+          <div class="week-selector">
+            <select onchange="mudarSemana(this.value)">
+              ${[1,2,3,4].map(w => `<option value="${w}" ${state.semana === w ? 'selected' : ''}>SEMANA ${w} DE 4</option>`).join('')}
+            </select>
+          </div>
         </div>
       `;
 
-      w.exercicios.forEach((ex, idx) => {
-        const cardKey = `${w.id}-${idx}`;
-        const isOpen = !!state.openCards[cardKey];
-        const maxKg = getMaxLoadForEx(ex);
-        const kg50 = maxKg > 0 ? roundHalf(maxKg * 0.5) + " kg" : "50%";
-        const kg70 = maxKg > 0 ? roundHalf(maxKg * 0.7) + " kg" : "70%";
+      treino.exercicios.forEach(ex => {
+        const isOpen = !!state.openCards[ex.ordem];
+        const repsLimpo = formatRepsDisplay(ex.reps);
+        const descLimpo = formatDescansoDisplay(ex.descanso);
+        const sets = (ex.semanas && ex.semanas[state.semana]) ? ex.semanas[state.semana] : [];
 
-        const showW = ex.preparo === "Aquec. + Reconh." || ex.preparo === "Só Aquec. (50%)";
-        const showFd = ex.preparo === "Aquec. + Reconh." || ex.preparo === "Só Reconh. (70%)";
-
-        let setsHtml = "";
-        if (showW) {
-          const chkW = !!state.checked[`${ex.rowCargas}-W`];
-          setsHtml += `
+        let setsRows = '';
+        for (let s = 0; s < ex.series; s++) {
+          const st = sets[s] || { kg: '', reps: '' };
+          const ckKey = `${state.semana}_${ex.ordem}_${s}`;
+          const isDone = !!state.checkedSets[ckKey];
+          setsRows += `
             <div class="set-row">
-              <div class="set-badge warmup">W</div>
-              <div class="prep-pill">${kg50}</div>
-              <div class="prep-pill">8–12 reps</div>
-              <button class="chk-btn ${chkW ? "done" : ""}" onclick="toggleCheck('${ex.rowCargas}-W', 60)">✓</button>
-            </div>
-          `;
-        }
-        if (showFd) {
-          const chkFd = !!state.checked[`${ex.rowCargas}-Fd`];
-          setsHtml += `
-            <div class="set-row">
-              <div class="set-badge warmup">Fd</div>
-              <div class="prep-pill">${kg70}</div>
-              <div class="prep-pill">3–5 reps</div>
-              <button class="chk-btn ${chkFd ? "done" : ""}" onclick="toggleCheck('${ex.rowCargas}-Fd', 90)">✓</button>
-            </div>
-          `;
-        }
-
-        for (let s = 0; s < ex.seriesValidas; s++) {
-          const k = `${ex.rowCargas}-${s}`;
-          const cur = state.inputs[k] || { kg: "", reps: "" };
-          const refSet = ex.ultimaSessao && ex.ultimaSessao[s] ? ex.ultimaSessao[s] : null;
-          const phKg = refSet && refSet.kg !== "" ? refSet.kg : (ex.baseAnterior || "kg");
-          const phRp = refSet && refSet.reps !== "" ? refSet.reps : ex.reps;
-          const isDone = !!state.checked[k];
-
-          setsHtml += `
-            <div class="set-row">
-              <div class="set-badge">${s + 1}</div>
-              <input class="num-in" type="number" inputmode="decimal" step="0.5"
-                     placeholder="${phKg}" value="${cur.kg}"
-                     onchange="onInputChange(${ex.rowCargas}, ${s}, 'kg', this.value)" />
-              <input class="num-in" type="number" inputmode="numeric"
-                     placeholder="${phRp}" value="${cur.reps}"
-                     onchange="onInputChange(${ex.rowCargas}, ${s}, 'reps', this.value)" />
-              <button class="chk-btn ${isDone ? "done" : ""}" onclick="toggleCheck('${k}', ${ex.descansoSeg})">✓</button>
+              <div class="set-num">${s + 1}</div>
+              <input class="set-input" type="number" step="0.5" inputmode="decimal"
+                placeholder="${ex.baseAnterior !== null ? ex.baseAnterior + ' kg' : 'kg'}"
+                value="${st.kg !== '' ? st.kg : ''}"
+                onchange="atualizarSet('${treino.letra}', '${ex.ordem}', ${s}, 'kg', this.value)" />
+              <input class="set-input" type="number" inputmode="numeric"
+                placeholder="${repsLimpo}"
+                value="${st.reps !== '' ? st.reps : ''}"
+                onchange="atualizarSet('${treino.letra}', '${ex.ordem}', ${s}, 'reps', this.value)" />
+              <button class="btn-check ${isDone ? 'done' : ''}" onclick="toggleCheck('${ckKey}')">✓</button>
             </div>
           `;
         }
 
         html += `
-          <div class="card ${isOpen ? "open" : ""}">
-            <div class="card-head" onclick="toggleCard('${cardKey}')">
-              <div class="card-left">
-                <span class="order-tag">${ex.ordem}</span>
+          <div class="ex-card ${isOpen ? 'open' : ''}" id="card_${ex.ordem}">
+            <div class="ex-header" onclick="toggleCard('${ex.ordem}')">
+              <div class="ex-left">
+                <div class="order-badge">${ex.ordem}</div>
                 <div>
                   <div class="ex-name">${ex.nome}</div>
-                  <div class="ex-sub">${ex.seriesValidas} séries × ${ex.reps} · ${ex.rir} · ${Math.round(ex.descansoSeg / 60)} min</div>
+                  <div class="ex-meta">${ex.series}× ${repsLimpo} · ${ex.rir} · ${descLimpo} min</div>
                 </div>
               </div>
-              <span class="chevron">▼</span>
+              <div class="chevron">▼</div>
             </div>
-            <div class="card-body">
-              ${ex.obs ? `<div class="obs-box">${ex.obs}</div>` : ""}
-              <div class="set-grid-head">
-                <div>SÉRIE</div>
-                <div>CARGA (kg)</div>
+            <div class="ex-body">
+              <div class="warmup-row">
+                <div class="pill">50% (8–12): <strong>${ex.aquec50 || '—'}</strong></div>
+                <div class="pill">70% (3–5): <strong>${ex.reconh70 || '—'}</strong></div>
+                ${ex.baseAnterior !== null ? `<div class="pill">Base ant.: <strong>${ex.baseAnterior} kg</strong></div>` : ''}
+              </div>
+              ${ex.obs ? `<div class="obs-box">${ex.obs}</div>` : ''}
+              <div class="sets-top">
+                <span class="sets-label">SÉRIES VÁLIDAS</span>
+                <button class="btn-pull" onclick="puxarBase('${treino.letra}', '${ex.ordem}')">↻ Puxar base/anterior</button>
+              </div>
+              <div class="sets-grid-head">
+                <div>SÉR</div>
+                <div>KG</div>
                 <div>REPS</div>
                 <div>OK</div>
               </div>
-              ${setsHtml}
+              ${setsRows}
             </div>
           </div>
         `;
       });
 
-      document.getElementById("appMain").innerHTML = html;
-      document.getElementById("btnFinish").dataset.sessao = sessaoAtual;
+      main.innerHTML = html;
     }
 
-    async function salvarTreino() {
-      const w = state.data.treinos[state.activeTab];
-      if (!w) return;
-      const sessaoNum = Number(document.getElementById("btnFinish").dataset.sessao) || 1;
-
-      const registros = w.exercicios.map(ex => {
-        const sets = [];
-        for (let s = 0; s < ex.seriesValidas; s++) {
-          const k = `${ex.rowCargas}-${s}`;
-          const cur = state.inputs[k] || { kg: "", reps: "" };
-          sets.push({ kg: cur.kg, reps: cur.reps });
-        }
-        return { rowCargas: ex.rowCargas, sets: sets };
-      });
-
-      if (!state.apiUrl) {
-        showToast("Modo Demo: treino registrado localmente!");
+    function renderEvolucao(container, data) {
+      if (!data.evolucao || data.evolucao.length === 0) {
+        container.innerHTML = '<div class="center-msg">Selecione os exercícios-chave na aba <strong>EVOLUÇÃO DE CARGAS</strong> da planilha para acompanhar aqui.</div>';
         return;
       }
+      let html = '';
+      data.evolucao.forEach(item => {
+        html += `
+          <div class="evo-card">
+            <div class="ex-name">${item.exercicio}</div>
+            <div class="ex-meta">${item.grupo || ''}</div>
+            <div class="evo-row"><span>Inicial: <strong>${item.inicial || '—'}</strong></span><span>Atual: <strong>${item.atual || '—'}</strong></span></div>
+            <div class="evo-row"><span>Maior: <strong>${item.maior || '—'}</strong></span><span>1RM Est.: <strong>${item.rm1 || '—'}</strong></span></div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
 
-      const btn = document.getElementById("btnFinish");
+    function mudarAba(letra) {
+      state.activeTab = letra;
+      render();
+    }
+
+    function mudarSemana(w) {
+      state.semana = Number(w) || 1;
+      render();
+    }
+
+    function toggleCard(ordem) {
+      state.openCards[ordem] = !state.openCards[ordem];
+      render();
+    }
+
+    function toggleCheck(key) {
+      state.checkedSets[key] = !state.checkedSets[key];
+      render();
+    }
+
+    function atualizarSet(letra, ordem, setIdx, campo, valor) {
+      const treino = state.data.treinos.find(t => t.letra === letra);
+      const ex = treino?.exercicios.find(e => e.ordem === ordem);
+      if (!ex) return;
+      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+      ex.semanas[state.semana][setIdx][campo] = valor === '' ? '' : Number(valor);
+    }
+
+    function puxarBase(letra, ordem) {
+      const treino = state.data.treinos.find(t => t.letra === letra);
+      const ex = treino?.exercicios.find(e => e.ordem === ordem);
+      if (!ex) return;
+
+      let refSets = null;
+      if (state.semana > 1 && ex.semanas[state.semana - 1]) {
+        const ant = ex.semanas[state.semana - 1];
+        if (ant.some(s => s.kg !== '' || s.reps !== '')) refSets = ant;
+      }
+
+      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+      for (let s = 0; s < ex.series; s++) {
+        if (refSets && refSets[s]) {
+          ex.semanas[state.semana][s].kg = refSets[s].kg;
+          ex.semanas[state.semana][s].reps = refSets[s].reps;
+        } else if (ex.baseAnterior !== null) {
+          ex.semanas[state.semana][s].kg = ex.baseAnterior;
+        }
+      }
+      render();
+      showToast('Cargas anteriores preenchidas!');
+    }
+
+    async function salvarSemana() {
+      const btn = document.getElementById('btnSave');
       btn.disabled = true;
-      btn.textContent = "SALVANDO...";
+      btn.textContent = 'SALVANDO NA PLANILHA...';
 
       try {
-        await fetch(state.apiUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+        const treino = state.data.treinos.find(t => t.letra === state.activeTab);
+        const registros = (treino?.exercicios || []).map(ex => ({
+          rowCargas: ex.rowCargas,
+          sets: ex.semanas[state.semana] || []
+        }));
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            treinoId: w.id,
-            sessaoNum: sessaoNum,
+            action: 'save_week',
+            id: SHEET_ID,
+            semana: state.semana,
+            autoReset: true,
             registros: registros
           })
         });
-        showToast("Treino salvo na planilha!");
-        state.inputs = {};
-        state.checked = {};
-        setTimeout(() => loadFromSheet(), 1200);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Falha ao salvar.');
+
+        showToast(json.message || 'Semana salva com sucesso!', 4200);
+        if (json.cicloVirou) {
+          await carregarFicha();
+        }
       } catch (err) {
-        showToast("Falha ao enviar · Tente novamente");
+        showToast('Erro: ' + err.message, 4500);
       } finally {
         btn.disabled = false;
-        btn.textContent = "CONCLUIR TREINO";
+        btn.textContent = 'SALVAR SEMANA NA FICHA';
       }
     }
 
-    if (state.apiUrl) {
-      loadFromSheet();
-    } else {
-      render();
-    }
+    carregarFicha();
   </script>
 </body>
 </html>
