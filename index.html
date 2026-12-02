@@ -635,7 +635,7 @@
     .sticker-preview-wrap {
       background: repeating-conic-gradient(#101826 0% 25%, #070c14 0% 50%) 50% / 20px 20px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 195, 0, 0.35);
+      border: 1px solid var(--border-subtle);
       padding: 8px;
     }
     .modal-actions {
@@ -707,7 +707,7 @@
         <button class="timer-btn" onclick="fecharResumoFinal()">✕</button>
       </div>
       <div class="sticker-helper">
-        Salve o PNG transparente para colar como figurinha/sticker por cima da foto tirada direto na câmera do Instagram Stories.
+        Salve o PNG transparente para colar como figurinha/sticker por cima da foto tirada no Instagram Stories.
       </div>
       <div class="sticker-preview-wrap">
         <canvas id="storyCanvas" width="1080" height="1920" style="width:100%; border-radius:10px; display:block;"></canvas>
@@ -1462,27 +1462,7 @@
       document.getElementById('resumoModal').classList.remove('open');
     }
 
-    function drawRoundedPill(ctx, x, y, w, h, r, fillStyle, strokeStyle) {
-      const rad = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + rad, y);
-      ctx.arcTo(x + w, y, x + w, y + h, rad);
-      ctx.arcTo(x + w, y + h, x, y + h, rad);
-      ctx.arcTo(x, y + h, x, y, rad);
-      ctx.arcTo(x, y, x + w, y, rad);
-      ctx.closePath();
-      if (fillStyle) {
-        ctx.fillStyle = fillStyle;
-        ctx.fill();
-      }
-      if (strokeStyle) {
-        ctx.strokeStyle = strokeStyle;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
-
-    // Gera PNG transparente (sem fundo sólido) para servir como sticker no Instagram Stories
+    // Gera PNG transparente clean: Logo -> "TREINO CONCLUÍDO" -> Só nome do treino -> Volume, Séries, Duração e Qtd de Progressões
     function desenharStickerCanvas() {
       const canvas = document.getElementById('storyCanvas');
       if (!canvas) return;
@@ -1494,12 +1474,9 @@
       const treino = state.data?.treinos.find(t => t.letra === state.activeTab) || state.data?.treinos[0];
       let volumeTotalKg = 0;
       let seriesFeitas = 0;
-      const mainMuscles = new Set();
-      const synMuscles = new Set();
 
       (treino?.exercicios || []).forEach(ex => {
         const sets = ex.semanas?.[state.semana] || [];
-        let exHasSet = false;
         for (let s = 0; s < ex.series; s++) {
           const ck = state.checkedSets[`${state.semana}_${ex.ordem}_${s}`];
           const st = sets[s] || {};
@@ -1507,118 +1484,66 @@
           const reps = Number(st.reps) || 0;
           if (ck || (kg > 0 && reps > 0)) {
             seriesFeitas++;
-            exHasSet = true;
             if (kg > 0 && reps > 0) volumeTotalKg += kg * reps;
           }
         }
-        if (exHasSet || sets.some(x => Number(x.kg) > 0)) {
-          const mInfo = EX_MUSCLE_MAP[ex.nome];
-          if (mInfo) {
-            if (mInfo.alvo) mainMuscles.add(mInfo.alvo);
-            (mInfo.sin || []).forEach(sm => synMuscles.add(sm));
-          }
-        }
       });
 
-      synMuscles.forEach(sm => {
-        if (mainMuscles.has(sm)) synMuscles.delete(sm);
-      });
-
-      const prs = listarProgressõesTreino(treino);
-      const duracaoTxt = state.workoutElapsedSec > 0 ? formatClock(state.workoutElapsedSec) : '—';
-      const nomeTreino = treino ? `${treino.titulo}${treino.foco ? ' · ' + treino.foco : ''}` : 'TREINO CONCLUÍDO';
+      const prCount = listarProgressõesTreino(treino).length;
+      const duracaoTxt = state.workoutElapsedSec > 0 ? formatClock(state.workoutElapsedSec) : '00:00';
+      const nomeApenas = (treino?.foco || state.data?.objetivo || 'TREINO').toUpperCase();
 
       ctx.textAlign = 'center';
-
-      // Topo: Marca / Logo centralizada com sombra suave para leitura sobre qualquer foto
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
-      ctx.shadowBlur = 16;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = 18;
       ctx.shadowOffsetY = 4;
 
+      // 1. Logo Team Bertassoli limpa no topo
       const logoEl = document.querySelector('.brand-logo-img');
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
         const maxLW = 540, maxLH = 88;
         const sc = Math.min(maxLW / logoEl.naturalWidth, maxLH / logoEl.naturalHeight);
         const lw = logoEl.naturalWidth * sc, lh = logoEl.naturalHeight * sc;
-        ctx.drawImage(logoEl, (W - lw) / 2, 130, lw, lh);
+        ctx.drawImage(logoEl, (W - lw) / 2, 230, lw, lh);
       }
 
+      // 2. "TREINO CONCLUÍDO" + só o nome do treino (sem TREINO A/B/C)
       ctx.fillStyle = '#F8FAFC';
       ctx.font = '800 32px -apple-system, sans-serif';
-      ctx.fillText('TREINO CONCLUÍDO', W / 2, 278);
+      ctx.fillText('TREINO CONCLUÍDO', W / 2, 375);
 
       ctx.fillStyle = '#FFC300';
-      ctx.font = '700 28px -apple-system, sans-serif';
-      ctx.fillText(nomeTreino.toUpperCase(), W / 2, 322);
+      ctx.font = '800 34px -apple-system, sans-serif';
+      ctx.fillText(nomeApenas, W / 2, 424);
 
-      // Bloco central flutuante: Volume, Séries e Duração (estilo clean/sticker)
-      ctx.shadowBlur = 0;
-      drawRoundedPill(ctx, 110, 380, W - 220, 230, 26, 'rgba(0, 8, 20, 0.58)', 'rgba(255, 195, 0, 0.35)');
-
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
-      ctx.shadowBlur = 10;
-
+      // 3. Volume Total e Séries lado a lado (sem caixas/molduras em volta)
       ctx.fillStyle = '#E2E8F0';
       ctx.font = '700 24px -apple-system, sans-serif';
-      ctx.fillText('VOLUME TOTAL', 340, 444);
-      ctx.fillText('SÉRIES', 740, 444);
+      ctx.fillText('VOLUME TOTAL', 330, 520);
+      ctx.fillText('SÉRIES', 750, 520);
 
       ctx.fillStyle = '#FFD60A';
-      ctx.font = '900 54px -apple-system, sans-serif';
-      ctx.fillText(`${Math.round(volumeTotalKg).toLocaleString('pt-BR')} kg`, 340, 526);
-      ctx.fillText(`${seriesFeitas}`, 740, 526);
+      ctx.font = '900 58px -apple-system, sans-serif';
+      ctx.fillText(`${Math.round(volumeTotalKg).toLocaleString('pt-BR')} kg`, 330, 588);
+      ctx.fillText(`${seriesFeitas}`, 750, 588);
+
+      // 4. Duração um pouquinho maior
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 22px -apple-system, sans-serif';
+      ctx.fillText('DURAÇÃO', W / 2, 665);
 
       ctx.fillStyle = '#F8FAFC';
-      ctx.font = '700 24px -apple-system, sans-serif';
-      ctx.fillText(`DURAÇÃO · ${duracaoTxt}`, W / 2, 582);
+      ctx.font = '900 40px -apple-system, sans-serif';
+      ctx.fillText(duracaoTxt, W / 2, 714);
 
-      // Parte inferior flutuante: Músculos (Tom Alto vs Tom Médio) e Progressões
-      ctx.shadowBlur = 0;
-      drawRoundedPill(ctx, 110, 1160, W - 220, 560, 26, 'rgba(0, 8, 20, 0.62)', 'rgba(255, 195, 0, 0.28)');
-
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-      ctx.shadowBlur = 10;
-
-      ctx.fillStyle = '#FFC300';
-      ctx.font = '800 23px -apple-system, sans-serif';
-      ctx.fillText('MÚSCULOS · FOCO PRINCIPAL', W / 2, 1216);
-
-      const mainArr = Array.from(mainMuscles);
-      ctx.fillStyle = '#FFFFFF'; // Tom alto
-      ctx.font = '800 31px -apple-system, sans-serif';
-      ctx.fillText(mainArr.length > 0 ? mainArr.join(' · ') : 'Conforme ficha', W / 2, 1260);
-
-      ctx.fillStyle = '#93C5FD'; // Tom médio
+      // 5. Quantidade de progressões apenas (sem listar onde teve)
+      ctx.fillStyle = '#94A3B8';
       ctx.font = '700 22px -apple-system, sans-serif';
-      ctx.fillText('SINERGISTAS', W / 2, 1322);
-
-      const synArr = Array.from(synMuscles);
-      ctx.fillStyle = '#BFDBFE';
-      ctx.font = '700 26px -apple-system, sans-serif';
-      if (synArr.length > 0) {
-        const mid = Math.ceil(synArr.length / 2);
-        ctx.fillText(synArr.slice(0, mid).join(' · '), W / 2, 1362);
-        if (synArr.length > mid) {
-          ctx.fillText(synArr.slice(mid).join(' · '), W / 2, 1398);
-        }
-      } else {
-        ctx.fillText('—', W / 2, 1362);
-      }
+      ctx.fillText('PROGRESSÕES', W / 2, 792);
 
       ctx.fillStyle = '#FFD60A';
-      ctx.font = '800 23px -apple-system, sans-serif';
-      ctx.fillText(`PROGRESSÕES (${prs.length})`, W / 2, 1472);
-
-      ctx.font = '700 26px -apple-system, sans-serif';
-      if (prs.length === 0) {
-        ctx.fillStyle = '#CBD5E1';
-        ctx.fillText('Treino concluído', W / 2, 1524);
-      } else {
-        prs.slice(0, 4).forEach((p, idx) => {
-          ctx.fillStyle = '#F8FAFC';
-          ctx.fillText(`★ ${p.nome} (${p.detalhe})`, W / 2, 1520 + idx * 40);
-        });
-      }
+      ctx.font = '900 42px -apple-system, sans-serif';
+      ctx.fillText(`${prCount}`, W / 2, 842);
 
       ctx.shadowBlur = 0;
       ctx.textAlign = 'left';
