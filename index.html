@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#000814" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
   <title>Team Bertassoli · Ficha de Treino</title>
   <style>
     :root {
@@ -710,11 +713,11 @@
         Salve o PNG transparente para colar como figurinha/sticker por cima da foto tirada no Instagram Stories.
       </div>
       <div class="sticker-preview-wrap">
-        <canvas id="storyCanvas" width="1080" height="1920" style="width:100%; border-radius:10px; display:block;"></canvas>
+        <img id="storyPreviewImg" alt="Sticker do treino" style="width:100%; height:auto; border-radius:10px; display:block;" />
       </div>
       <div class="modal-actions">
-        <button class="btn-save" style="flex:1;" onclick="baixarStickerPNG()">SALVAR STICKER (PNG)</button>
-        <button class="btn-config" onclick="compartilharSticker()">COMPARTILHAR</button>
+        <button class="btn-save" style="flex:1;" onclick="compartilharSticker()">COMPARTILHAR / SALVAR</button>
+        <button class="btn-config" onclick="baixarSticker()">BAIXAR PNG</button>
       </div>
     </div>
   </div>
@@ -1453,30 +1456,36 @@
       salvarRascunhoLocal();
     }
 
-    function abrirResumoFinal() {
+    async function abrirResumoFinal() {
       document.getElementById('resumoModal').classList.add('open');
-      desenharStickerCanvas();
+      await atualizarPreviewSticker();
     }
 
     function fecharResumoFinal() {
       document.getElementById('resumoModal').classList.remove('open');
     }
 
-    // Gera PNG transparente clean: Logo -> "TREINO CONCLUÍDO" -> Só nome do treino -> Volume, Séries, Duração e Qtd de Progressões
-    function desenharStickerCanvas() {
-      const canvas = document.getElementById('storyCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = 1080, H = 1920;
-
-      ctx.clearRect(0, 0, W, H);
-
+    function obterDadosStickerTreino() {
       const treino = state.data?.treinos.find(t => t.letra === state.activeTab) || state.data?.treinos[0];
       let volumeTotalKg = 0;
       let seriesFeitas = 0;
+      let melhorPR = null;
 
       (treino?.exercicios || []).forEach(ex => {
         const sets = ex.semanas?.[state.semana] || [];
+        let refKg = null;
+        for (let w = state.semana - 1; w >= 1; w--) {
+          const arr = ex.semanas?.[w] || [];
+          arr.forEach(s => {
+            const k = Number(s.kg);
+            if (!isNaN(k) && k > 0 && (refKg === null || k > refKg)) refKg = k;
+          });
+          if (refKg !== null) break;
+        }
+        if (refKg === null && ex.baseAnterior !== null && !isNaN(Number(ex.baseAnterior))) {
+          refKg = Number(ex.baseAnterior);
+        }
+
         for (let s = 0; s < ex.series; s++) {
           const ck = state.checkedSets[`${state.semana}_${ex.ordem}_${s}`];
           const st = sets[s] || {};
@@ -1485,95 +1494,54 @@
           if (ck || (kg > 0 && reps > 0)) {
             seriesFeitas++;
             if (kg > 0 && reps > 0) volumeTotalKg += kg * reps;
+            if (ck && kg > 0 && refKg !== null && kg > refKg) {
+              const delta = Math.round((kg - refKg) * 10) / 10;
+              if (!melhorPR || delta > melhorPR.deltaKg) {
+                melhorPR = { exercicio: ex.nome, deltaKg: delta };
+              }
+            }
           }
         }
       });
 
       const prCount = listarProgressõesTreino(treino).length;
-      const duracaoTxt = state.workoutElapsedSec > 0 ? formatClock(state.workoutElapsedSec) : '00:00';
-      const nomeApenas = (treino?.foco || state.data?.objetivo || 'TREINO').toUpperCase();
-
-      ctx.textAlign = 'center';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 4;
-
-      // 1. Logo Team Bertassoli limpa no topo
-      const logoEl = document.querySelector('.brand-logo-img');
-      if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
-        const maxLW = 540, maxLH = 88;
-        const sc = Math.min(maxLW / logoEl.naturalWidth, maxLH / logoEl.naturalHeight);
-        const lw = logoEl.naturalWidth * sc, lh = logoEl.naturalHeight * sc;
-        ctx.drawImage(logoEl, (W - lw) / 2, 230, lw, lh);
+      const nomeTreino = (treino?.foco || treino?.titulo || state.data?.objetivo || 'TREINO').trim();
+      const dados = {
+        treino: nomeTreino,
+        volumeKg: Math.round(volumeTotalKg),
+        series: seriesFeitas,
+        duracao: state.workoutElapsedSec > 0 ? formatClock(state.workoutElapsedSec) : '00:00',
+        progressoes: prCount,
+        handle: '@teambertassoli'
+      };
+      if (melhorPR) {
+        dados.pr = melhorPR;
       }
-
-      // 2. "TREINO CONCLUÍDO" + só o nome do treino (sem TREINO A/B/C)
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '800 32px -apple-system, sans-serif';
-      ctx.fillText('TREINO CONCLUÍDO', W / 2, 375);
-
-      ctx.fillStyle = '#FFC300';
-      ctx.font = '800 34px -apple-system, sans-serif';
-      ctx.fillText(nomeApenas, W / 2, 424);
-
-      // 3. Volume Total e Séries lado a lado (sem caixas/molduras em volta)
-      ctx.fillStyle = '#E2E8F0';
-      ctx.font = '700 24px -apple-system, sans-serif';
-      ctx.fillText('VOLUME TOTAL', 330, 520);
-      ctx.fillText('SÉRIES', 750, 520);
-
-      ctx.fillStyle = '#FFD60A';
-      ctx.font = '900 58px -apple-system, sans-serif';
-      ctx.fillText(`${Math.round(volumeTotalKg).toLocaleString('pt-BR')} kg`, 330, 588);
-      ctx.fillText(`${seriesFeitas}`, 750, 588);
-
-      // 4. Duração um pouquinho maior
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '700 22px -apple-system, sans-serif';
-      ctx.fillText('DURAÇÃO', W / 2, 665);
-
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '900 40px -apple-system, sans-serif';
-      ctx.fillText(duracaoTxt, W / 2, 714);
-
-      // 5. Quantidade de progressões apenas (sem listar onde teve)
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '700 22px -apple-system, sans-serif';
-      ctx.fillText('PROGRESSÕES', W / 2, 792);
-
-      ctx.fillStyle = '#FFD60A';
-      ctx.font = '900 42px -apple-system, sans-serif';
-      ctx.fillText(`${prCount}`, W / 2, 842);
-
-      ctx.shadowBlur = 0;
-      ctx.textAlign = 'left';
+      return dados;
     }
 
-    function baixarStickerPNG() {
-      const canvas = document.getElementById('storyCanvas');
-      const link = document.createElement('a');
-      link.download = `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Sticker PNG salvo! Cole sobre sua foto no Instagram.');
+    async function atualizarPreviewSticker() {
+      const imgEl = document.getElementById('storyPreviewImg');
+      if (!imgEl || typeof gerarStickerTreino !== 'function') return;
+      const dados = obterDadosStickerTreino();
+      const canvas = await gerarStickerTreino(dados);
+      imgEl.src = canvas.toDataURL('image/png');
     }
 
     async function compartilharSticker() {
-      const canvas = document.getElementById('storyCanvas');
-      try {
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        const file = new File([blob], `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: 'Team Bertassoli · Sticker do Treino'
-          });
-        } else {
-          baixarStickerPNG();
-        }
-      } catch (e) {
-        baixarStickerPNG();
+      if (typeof compartilharStickerTreino !== 'function') return;
+      const dados = obterDadosStickerTreino();
+      const res = await compartilharStickerTreino(dados, `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`);
+      if (res === 'baixado') {
+        showToast('Sticker PNG salvo! Cole sobre sua foto no Instagram.');
       }
+    }
+
+    async function baixarSticker() {
+      if (typeof baixarStickerTreino !== 'function') return;
+      const dados = obterDadosStickerTreino();
+      await baixarStickerTreino(dados, `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`);
+      showToast('Sticker PNG salvo! Cole sobre sua foto no Instagram.');
     }
 
     async function finalizarESalvarTreino() {
@@ -1624,5 +1592,6 @@
 
     carregarFicha();
   </script>
+  <script src="sticker-treino.js"></script>
 </body>
 </html>
