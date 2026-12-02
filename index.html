@@ -28,7 +28,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 116px;
+      padding-bottom: 136px;
     }
     header {
       position: sticky;
@@ -74,11 +74,6 @@
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      transition: 0.15s ease;
-    }
-    .btn-config:hover {
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
     }
     .tabs {
       display: flex;
@@ -100,16 +95,11 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
     .tab-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #000814;
-    }
-    .tab-btn.active:hover {
-      background: var(--accent-bright);
-      border-color: var(--accent-bright);
     }
     main {
       max-width: 680px;
@@ -122,6 +112,7 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -136,6 +127,27 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 3px;
+    }
+    .session-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-workout-clock {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--accent-bright);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-workout-clock.running {
+      background: var(--accent);
+      color: #000814;
     }
     .week-selector {
       display: flex;
@@ -165,7 +177,6 @@
       border-radius: var(--radius);
       margin-bottom: 10px;
       overflow: hidden;
-      transition: border-color 0.15s ease;
     }
     .ex-card.open {
       border-color: var(--accent-bright);
@@ -207,6 +218,18 @@
       color: var(--muted);
       margin-top: 3px;
     }
+    .pr-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 214, 10, 0.18);
+      border: 1px solid var(--accent-bright);
+      color: var(--accent-bright);
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
     .chevron {
       color: var(--muted);
       font-size: 12px;
@@ -233,23 +256,20 @@
       gap: 8px;
       margin: 12px 0;
     }
-    .pill-rec {
-      background: rgba(255, 195, 0, 0.12);
-      border: 1px solid rgba(255, 195, 0, 0.45);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .pill-rec strong {
-      color: var(--accent-bright);
-    }
-    .pill-base {
+    .pill-prep {
       background: rgba(0, 53, 102, 0.65);
+      border: 1px solid rgba(255, 195, 0, 0.35);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pill-prep strong { color: var(--accent-bright); }
+    .pill-base {
+      background: rgba(0, 53, 102, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       font-size: 11px;
       color: var(--muted);
     }
@@ -302,6 +322,7 @@
     .quick-btns {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .btn-quick {
       background: var(--accent-soft);
@@ -313,10 +334,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-quick:hover {
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
-    }
     .sets-grid-head {
       display: grid;
       gap: 6px;
@@ -327,24 +344,16 @@
       text-align: center;
       margin-bottom: 6px;
     }
-    .sets-grid-head.kg-mode {
-      grid-template-columns: 34px 1fr 1fr 38px;
-    }
-    .sets-grid-head.plate-mode {
-      grid-template-columns: 30px 1fr 1fr 1fr 38px;
-    }
+    .sets-grid-head.kg-mode { grid-template-columns: 34px 1fr 1fr 38px; }
+    .sets-grid-head.plate-mode { grid-template-columns: 30px 1fr 1fr 1fr 38px; }
     .set-row {
       display: grid;
       gap: 6px;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .set-row.kg-mode {
-      grid-template-columns: 34px 1fr 1fr 38px;
-    }
-    .set-row.plate-mode {
-      grid-template-columns: 30px 1fr 1fr 1fr 38px;
-    }
+    .set-row.kg-mode { grid-template-columns: 34px 1fr 1fr 38px; }
+    .set-row.plate-mode { grid-template-columns: 30px 1fr 1fr 1fr 38px; }
     .set-num {
       height: 40px;
       border-radius: 9px;
@@ -353,7 +362,6 @@
       place-items: center;
       font-weight: 800;
       font-size: 13px;
-      color: var(--text);
     }
     .set-input {
       width: 100%;
@@ -367,8 +375,16 @@
       font-weight: 700;
       outline: none;
     }
-    .set-input:focus {
-      border-color: var(--accent-bright);
+    .set-input:focus { border-color: var(--accent-bright); }
+    .set-pr-banner {
+      font-size: 11px;
+      color: var(--accent-bright);
+      background: rgba(255, 214, 10, 0.1);
+      border-left: 2px solid var(--accent-bright);
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      font-weight: 600;
     }
     .plate-calc-hint {
       font-size: 11px;
@@ -378,9 +394,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .plate-calc-hint strong {
-      color: var(--accent);
-    }
+    .plate-calc-hint strong { color: var(--accent); }
     .btn-check {
       height: 40px;
       border-radius: 9px;
@@ -420,9 +434,6 @@
       min-height: 38px;
       outline: none;
     }
-    .post-note-input:focus {
-      border-color: var(--accent-bright);
-    }
     .timer-banner {
       display: none;
       align-items: center;
@@ -435,19 +446,14 @@
       margin-bottom: 8px;
       font-size: 12px;
     }
-    .timer-banner.active {
-      display: flex;
-    }
+    .timer-banner.active { display: flex; }
     .timer-val {
       font-weight: 900;
       font-size: 15px;
       color: var(--accent-bright);
       font-variant-numeric: tabular-nums;
     }
-    .timer-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .timer-actions { display: flex; gap: 6px; }
     .timer-btn {
       background: var(--surface);
       border: 1px solid rgba(255,255,255,0.15);
@@ -465,9 +471,7 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
-    .session-progress strong {
-      color: var(--accent);
-    }
+    .session-progress strong { color: var(--accent); }
     .footer-bar {
       position: fixed;
       bottom: 0;
@@ -486,41 +490,102 @@
       width: 100%;
       max-width: 680px;
     }
+    .footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
     .btn-save {
-      width: 100%;
       height: 46px;
       border: none;
       border-radius: 12px;
       background: var(--accent);
       color: #000814;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
-    .btn-save:hover:not(:disabled) {
-      background: var(--accent-bright);
-    }
-    .btn-save:disabled {
-      opacity: 0.6;
-      cursor: wait;
+    .btn-finish {
+      height: 46px;
+      border: 1px solid var(--accent-bright);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
     }
     .evo-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .evo-row {
+    .evo-select {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 8, 20, 0.75);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      outline: none;
+    }
+    .evo-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .evo-stat-box {
+      background: rgba(0, 8, 20, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .evo-stat-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .evo-stat-val { font-size: 15px; color: var(--accent); font-weight: 900; margin-top: 3px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 8, 20, 0.88);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      margin-top: 6px;
-      color: var(--muted);
+      align-items: center;
+      margin-bottom: 12px;
     }
-    .evo-row strong { color: var(--text); }
+    .modal-title { font-size: 15px; font-weight: 900; color: var(--accent); }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
     .center-msg {
       text-align: center;
       padding: 40px 16px;
@@ -539,7 +604,7 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      z-index: 50;
+      z-index: 70;
       display: none;
       max-width: 90%;
       text-align: center;
@@ -573,13 +638,35 @@
         </div>
       </div>
       <div class="session-progress" id="sessionProgress"></div>
-      <button class="btn-save" id="btnSave" onclick="salvarSemana()">SALVAR SEMANA NA FICHA</button>
+      <div class="footer-btns">
+        <button class="btn-save" id="btnSave" onclick="salvarSemana()">SALVAR SEMANA</button>
+        <button class="btn-finish" id="btnFinish" onclick="abrirResumoFinal()">FINALIZAR TREINO</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resumoModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">RESUMO · STORIES (9:16)</div>
+        <button class="timer-btn" onclick="fecharResumoFinal()">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="post-note-label" for="bgPhotoInput">Foto de fundo opcional (PNG / JPG para compor no Story)</label>
+        <input type="file" id="bgPhotoInput" accept="image/png,image/jpeg,image/webp" onchange="carregarFotoFundo(this)" style="font-size:11px; color:var(--muted); width:100%;" />
+      </div>
+      <canvas id="storyCanvas" width="1080" height="1920" style="width:100%; border-radius:12px; border:1px solid var(--border); display:block; background:#000814;"></canvas>
+      <div class="modal-actions">
+        <button class="btn-save" style="flex:1;" onclick="baixarStoryPNG()">SALVAR IMAGEM (PNG)</button>
+        <button class="btn-finish" onclick="compartilharStory()">COMPARTILHAR</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    const EX_MUSCLE_MAP = {"Voador na Máquina": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Voador na Polia": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Voador com Halteres": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Crucifixo com Halteres": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Crucifixo na Máquina (Peck Deck)": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Crucifixo na Polia Baixa": {"alvo": "Peitoral Superior", "sin": ["Peitoral Médio", "Deltóide Anterior"]}, "Crucifixo na Polia Média": {"alvo": "Peitoral Médio", "sin": ["Peitoral Superior", "Deltóide Anterior"]}, "Crucifixo na Polia Alta": {"alvo": "Peitoral Inferior", "sin": ["Peitoral Médio", "Deltóide Anterior"]}, "Supino Reto com Barra Reta": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Reto com Barra": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Reto com Halteres": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Reto no Smith": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Reto na Máquina": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Reto na Máquina Anilhada": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Inclinado com Barra": {"alvo": "Peitoral Superior", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Inclinado com Halteres": {"alvo": "Peitoral Superior", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Inclinado no Smith": {"alvo": "Peitoral Superior", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Inclinado na Máquina": {"alvo": "Peitoral Superior", "sin": ["Deltóide Anterior", "Tríceps"]}, "Supino Declinado com Barra": {"alvo": "Peitoral Inferior", "sin": ["Peitoral Médio", "Tríceps"]}, "Paralela (Foco Peitoral)": {"alvo": "Peitoral Inferior", "sin": ["Tríceps", "Deltóide Anterior"]}, "Paralela com Sobrecarga": {"alvo": "Peitoral Inferior", "sin": ["Tríceps", "Deltóide Anterior"]}, "Paralela na Máquina": {"alvo": "Peitoral Inferior", "sin": ["Tríceps", "Deltóide Anterior"]}, "Paralela no Graviton": {"alvo": "Peitoral Inferior", "sin": ["Tríceps", "Deltóide Anterior"]}, "Flexão no Solo": {"alvo": "Peitoral Médio", "sin": ["Deltóide Anterior", "Tríceps"]}, "Pullover com Halter": {"alvo": "Peitoral Inferior", "sin": ["Costas", "Tríceps"]}, "Rosca Alternada com Halteres": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps Simultânea com Halteres": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps Unilateral com Halter": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps na Polia": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps Unilateral na Polia": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Bíceps Unilateral na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Direta com Barra W": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Direta com Barra Reta": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo Alternada com Halteres": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo Simultânea com Halteres": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo Unilateral com Halter": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo na Polia (Corda)": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo Unilateral na Polia": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Martelo Unilateral na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott com Halteres": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott Unilateral com Halter": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott Unilateral na Máquina": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott na Polia": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Scott Unilateral na Polia": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Inclinada no Banco 45°": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Inclinada Unilateral no Banco 45°": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Rosca Concentrada Unilateral": {"alvo": "Bíceps", "sin": ["Antebraço"]}, "Tríceps Pulley": {"alvo": "Tríceps", "sin": []}, "Tríceps Corda na Polia": {"alvo": "Tríceps", "sin": []}, "Tríceps Unilateral na Polia": {"alvo": "Tríceps", "sin": []}, "Tríceps Francês na Polia": {"alvo": "Tríceps", "sin": []}, "Tríceps Francês com Halter": {"alvo": "Tríceps", "sin": []}, "Tríceps Francês Unilateral com Halter": {"alvo": "Tríceps", "sin": []}, "Tríceps Testa com Barra": {"alvo": "Tríceps", "sin": []}, "Tríceps Testa com Barra W": {"alvo": "Tríceps", "sin": []}, "Tríceps Testa na Polia": {"alvo": "Tríceps", "sin": []}, "Tríceps Testa com Halteres": {"alvo": "Tríceps", "sin": []}, "JM Press": {"alvo": "Tríceps", "sin": ["Deltóide Anterior", "Peitoral Médio"]}, "Tríceps Mergulho (Paralelas)": {"alvo": "Tríceps", "sin": ["Peitoral Inferior", "Deltóide Anterior"]}, "Tríceps Mergulho no Banco": {"alvo": "Tríceps", "sin": ["Deltóide Anterior"]}, "Tríceps na Máquina": {"alvo": "Tríceps", "sin": []}, "Abdominal Supra no Solo": {"alvo": "Abdômen", "sin": []}, "Abdominal Infra no Solo": {"alvo": "Abdômen", "sin": []}, "Abdominal Infra na Paralela (Elevação de Pernas)": {"alvo": "Abdômen", "sin": []}, "Abdominal Infra na Barra Fixa": {"alvo": "Abdômen", "sin": []}, "Abdominal na Polia (Crunch)": {"alvo": "Abdômen", "sin": []}, "Crunch na Máquina": {"alvo": "Abdômen", "sin": []}, "Abdominal Remador": {"alvo": "Abdômen", "sin": []}, "Abdominal Bicicleta": {"alvo": "Abdômen", "sin": []}, "Abdominal Oblíquo no Solo": {"alvo": "Abdômen", "sin": []}, "Abdominal Oblíquo na Polia (Woodchopper)": {"alvo": "Abdômen", "sin": []}, "Roda Abdominal (Ab Wheel)": {"alvo": "Abdômen", "sin": []}, "Prancha Isométrica": {"alvo": "Abdômen", "sin": []}, "Prancha Lateral": {"alvo": "Abdômen", "sin": []}, "Dragon Flag": {"alvo": "Abdômen", "sin": []}, "Dead Bug": {"alvo": "Abdômen", "sin": []}, "Pallof Press na Polia": {"alvo": "Abdômen", "sin": []}, "Russian Twist": {"alvo": "Abdômen", "sin": []}, "Canivete (V-Up)": {"alvo": "Abdômen", "sin": []}, "Vacuum Abdominal": {"alvo": "Abdômen", "sin": []}, "Puxada Frontal Aberta": {"alvo": "Costas", "sin": ["Bíceps", "Deltóide Posterior"]}, "Puxada Frontal Pegada Neutra": {"alvo": "Costas", "sin": ["Bíceps", "Deltóide Posterior"]}, "Puxada Supinada": {"alvo": "Costas", "sin": ["Bíceps"]}, "Barra Fixa": {"alvo": "Costas", "sin": ["Bíceps", "Deltóide Posterior"]}, "Remada Curvada com Barra": {"alvo": "Costas", "sin": ["Trapézio", "Bíceps"]}, "Remada Baixa Triângulo": {"alvo": "Costas", "sin": ["Trapézio", "Bíceps"]}, "Remada Cavalinho (T-Bar)": {"alvo": "Trapézio", "sin": ["Deltóide Posterior", "Bíceps"]}, "Remada Unilateral com Halter (Serrote)": {"alvo": "Costas", "sin": ["Trapézio", "Bíceps"]}, "Remada Articulada na Máquina": {"alvo": "Costas", "sin": ["Trapézio", "Bíceps"]}, "Pulldown Braço Estendido": {"alvo": "Costas", "sin": ["Tríceps"]}, "Encolhimento com Barra": {"alvo": "Trapézio", "sin": ["Antebraço"]}, "Encolhimento com Halteres": {"alvo": "Trapézio", "sin": ["Antebraço"]}, "Encolhimento no Smith": {"alvo": "Trapézio", "sin": []}, "Desenvolvimento com Halteres": {"alvo": "Deltóide Anterior", "sin": ["Tríceps", "Deltóide Lateral"]}, "Desenvolvimento com Barra": {"alvo": "Deltóide Anterior", "sin": ["Tríceps", "Deltóide Lateral"]}, "Desenvolvimento no Smith": {"alvo": "Deltóide Anterior", "sin": ["Tríceps", "Deltóide Lateral"]}, "Desenvolvimento na Máquina": {"alvo": "Deltóide Anterior", "sin": ["Tríceps", "Deltóide Lateral"]}, "Elevação Lateral com Halteres": {"alvo": "Deltóide Lateral", "sin": ["Trapézio"]}, "Elevação Lateral na Polia": {"alvo": "Deltóide Lateral", "sin": ["Trapézio"]}, "Elevação Lateral na Máquina": {"alvo": "Deltóide Lateral", "sin": ["Trapézio"]}, "Elevação Frontal com Halteres": {"alvo": "Deltóide Anterior", "sin": ["Peitoral Superior"]}, "Elevação Frontal na Polia": {"alvo": "Deltóide Anterior", "sin": ["Peitoral Superior"]}, "Crucifixo Invertido na Máquina": {"alvo": "Deltóide Posterior", "sin": ["Trapézio"]}, "Crucifixo Invertido com Halteres": {"alvo": "Deltóide Posterior", "sin": ["Trapézio"]}, "Face Pull na Polia": {"alvo": "Deltóide Posterior", "sin": ["Trapézio"]}, "Agachamento Livre": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Agachamento no Smith": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Hack Squat": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Leg Press 45°": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Cadeira Extensora": {"alvo": "Quadríceps", "sin": []}, "Afundo / Passada com Halteres": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Agachamento Búlgaro": {"alvo": "Quadríceps", "sin": ["Glúteos"]}, "Stiff com Barra": {"alvo": "Posteriores", "sin": ["Glúteos"]}, "Stiff com Halteres": {"alvo": "Posteriores", "sin": ["Glúteos"]}, "Levantamento Terra Romeno (RDL)": {"alvo": "Posteriores", "sin": ["Glúteos"]}, "Mesa Flexora": {"alvo": "Posteriores", "sin": []}, "Cadeira Flexora Sentada": {"alvo": "Posteriores", "sin": []}, "Flexora em Pé Unilateral": {"alvo": "Posteriores", "sin": []}, "Elevação Pélvica com Barra": {"alvo": "Glúteos", "sin": ["Posteriores"]}, "Elevação Pélvica na Máquina": {"alvo": "Glúteos", "sin": ["Posteriores"]}, "Cadeira Abdutora": {"alvo": "Glúteos", "sin": []}, "Cadeira Adutora": {"alvo": "Quadríceps", "sin": []}, "Panturrilha em Pé na Máquina": {"alvo": "Panturrilha", "sin": []}, "Panturrilha em Pé no Smith": {"alvo": "Panturrilha", "sin": []}, "Panturrilha Sentado": {"alvo": "Panturrilha", "sin": []}, "Panturrilha no Leg Press": {"alvo": "Panturrilha", "sin": []}, "Rosca de Punho com Barra": {"alvo": "Antebraço", "sin": []}, "Rosca de Punho com Halter": {"alvo": "Antebraço", "sin": []}, "Rosca de Punho Invertida": {"alvo": "Antebraço", "sin": []}, "Rosca Inversa com Barra": {"alvo": "Antebraço", "sin": ["Bíceps"]}, "Farmer's Walk (Caminhada do Fazendeiro)": {"alvo": "Antebraço", "sin": ["Trapézio"]}, "Remada Pegada aberta Na Maquina": {"alvo": "Trapézio", "sin": ["Deltóide Posterior", "Bíceps"]}, "Extensao de Punho na Polia": {"alvo": "Antebraço", "sin": []}, "Panturrilha No Leg Press Unilateral": {"alvo": "Panturrilha", "sin": []}, "Crucifixo Para Baixo no Multivoador": {"alvo": "Peitoral Inferior", "sin": ["Peitoral Médio", "Deltóide Anterior"]}, "Flexao de Punho com Halteres em Pé": {"alvo": "Antebraço", "sin": []}, "Abdominal na Maquina": {"alvo": "Abdômen", "sin": []}, "Puxada com Triangulo": {"alvo": "Costas", "sin": ["Bíceps", "Trapézio"]}, "Séries Retas": {"alvo": "Mesma carga e faixa de repetições em todas as séries.", "sin": []}, "Top Set + Back-off": {"alvo": "1 série máxima no RIR alvo, seguida de 1–3 séries com carga reduzida (≈ 8–12%).", "sin": []}, "Drop-set": {"alvo": "Ao chegar na falha, reduz 20–30% da carga e continua sem descanso.", "sin": []}, "Rest-Pause": {"alvo": "Série até a falha, pausa de 15–20 s e mini-séries até a falha novamente.", "sin": []}, "Cluster Set": {"alvo": "Série dividida em blocos curtos de reps, com pausa de 10–20 s entre eles.", "sin": []}, "0": {"alvo": "10", "sin": ["Falha: impossível fazer mais uma repetição."]}, "1": {"alvo": "9", "sin": ["Sobra 1 repetição na reserva."]}, "2": {"alvo": "8", "sin": ["Sobram 2 repetições. Esforço muito forte."]}, "3": {"alvo": "7", "sin": ["Sobram 3 repetições. Esforço forte."]}, "4": {"alvo": "6", "sin": ["Esforço moderado."]}, "5+": {"alvo": "≤5", "sin": ["Leve: aquecimento ou técnica."]}};
     const params = new URLSearchParams(window.location.search);
     const API_URL = params.get('api') || '';
     const SHEET_ID = params.get('id') || '';
@@ -589,15 +676,64 @@
       activeTab: 'A',
       semana: 1,
       openCards: {},
-      checkedSets: {},
-      loadMode: {},      // ordem -> 'kg' | 'plate'
-      plateConfig: {},   // ordem -> { plateKg: 5 }
-      plateMeta: {},     // `${sem}_${ordem}_${s}` -> { placa: '', extraKg: '' }
-      postNotes: {}      // `${sem}_${ordem}` -> string
+      checkedSets: {},     // `${sem}_${ordem}_${s}` -> boolean
+      extraSeries: {},     // `${sem}_${ordem}` -> extra count
+      loadMode: {},        // ordem -> 'kg' | 'plate'
+      plateConfig: {},     // ordem -> { plateKg: 5 }
+      plateMeta: {},       // `${sem}_${ordem}_${s}` -> { placa: '', extraKg: '' }
+      postNotes: {},       // `${sem}_${ordem}` -> string
+      evoSelectedEx: '',
+      workoutStartMs: null,
+      workoutElapsedSec: 0,
+      workoutRunning: false,
+      customBgImg: null
     };
 
-    let timerInterval = null;
-    let timerSecondsLeft = 0;
+    let restTimerInterval = null;
+    let restSecondsLeft = 0;
+    let workoutClockInterval = null;
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function toggleTreinoCronometro() {
+      if (!state.workoutRunning) {
+        state.workoutRunning = true;
+        state.workoutStartMs = Date.now() - state.workoutElapsedSec * 1000;
+        clearInterval(workoutClockInterval);
+        workoutClockInterval = setInterval(() => {
+          state.workoutElapsedSec = Math.floor((Date.now() - state.workoutStartMs) / 1000);
+          const el = document.getElementById('workoutClockBtn');
+          if (el) el.textContent = `● TREINO ${formatClock(state.workoutElapsedSec)}`;
+        }, 1000);
+        showToast('Cronômetro do treino iniciado!');
+      } else {
+        state.workoutRunning = false;
+        clearInterval(workoutClockInterval);
+        showToast(`Treino pausado em ${formatClock(state.workoutElapsedSec)}`);
+      }
+      renderSessionHeaderButtons();
+    }
+
+    function renderSessionHeaderButtons() {
+      const el = document.getElementById('workoutClockBtn');
+      if (!el) return;
+      if (state.workoutRunning) {
+        el.classList.add('running');
+        el.textContent = `● TREINO ${formatClock(state.workoutElapsedSec)}`;
+      } else {
+        el.classList.remove('running');
+        el.textContent = state.workoutElapsedSec > 0
+          ? `▶ RETOMAR (${formatClock(state.workoutElapsedSec)})`
+          : '▶ INICIAR TREINO';
+      }
+    }
 
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -606,18 +742,18 @@
       return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
     }
 
-    function iniciarTimer(minutosStr) {
+    function iniciarRestTimer(minutosStr) {
       const min = parseFloat(String(minutosStr || '2').replace(',', '.'));
       const totalSec = (!isNaN(min) && min > 0 && min <= 30) ? Math.round(min * 60) : 120;
-      timerSecondsLeft = totalSec;
-      document.getElementById('timerDisplay').textContent = formatTime(timerSecondsLeft);
+      restSecondsLeft = totalSec;
+      document.getElementById('timerDisplay').textContent = formatTime(restSecondsLeft);
       document.getElementById('timerBanner').classList.add('active');
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        timerSecondsLeft--;
-        document.getElementById('timerDisplay').textContent = formatTime(timerSecondsLeft);
-        if (timerSecondsLeft <= 0) {
-          clearInterval(timerInterval);
+      clearInterval(restTimerInterval);
+      restTimerInterval = setInterval(() => {
+        restSecondsLeft--;
+        document.getElementById('timerDisplay').textContent = formatTime(restSecondsLeft);
+        if (restSecondsLeft <= 0) {
+          clearInterval(restTimerInterval);
           showToast('Descanso concluído!');
           setTimeout(() => document.getElementById('timerBanner').classList.remove('active'), 1800);
         }
@@ -625,13 +761,13 @@
     }
 
     function ajustarTimer(delta) {
-      timerSecondsLeft = Math.max(5, timerSecondsLeft + delta);
-      document.getElementById('timerDisplay').textContent = formatTime(timerSecondsLeft);
+      restSecondsLeft = Math.max(5, restSecondsLeft + delta);
+      document.getElementById('timerDisplay').textContent = formatTime(restSecondsLeft);
     }
 
     function pararTimer() {
-      clearInterval(timerInterval);
-      timerSecondsLeft = 0;
+      clearInterval(restTimerInterval);
+      restSecondsLeft = 0;
       document.getElementById('timerBanner').classList.remove('active');
     }
 
@@ -678,6 +814,7 @@
       try {
         localStorage.setItem(draftKey(), JSON.stringify({
           treinos: state.data.treinos,
+          extraSeries: state.extraSeries,
           loadMode: state.loadMode,
           plateConfig: state.plateConfig,
           plateMeta: state.plateMeta,
@@ -707,12 +844,79 @@
           });
         }
         if (!Array.isArray(parsed) && parsed) {
+          if (parsed.extraSeries) state.extraSeries = { ...state.extraSeries, ...parsed.extraSeries };
           if (parsed.loadMode) state.loadMode = { ...state.loadMode, ...parsed.loadMode };
           if (parsed.plateConfig) state.plateConfig = { ...state.plateConfig, ...parsed.plateConfig };
           if (parsed.plateMeta) state.plateMeta = { ...state.plateMeta, ...parsed.plateMeta };
           if (parsed.postNotes) state.postNotes = { ...state.postNotes, ...parsed.postNotes };
         }
       } catch (e) {}
+    }
+
+    function getReferenciaHistorica(ex) {
+      // Procura carga/reps de referência anterior (semana anterior ou baseAnterior)
+      let refKg = null;
+      let refReps = null;
+      for (let w = state.semana - 1; w >= 1; w--) {
+        const arr = ex.semanas?.[w] || [];
+        arr.forEach(s => {
+          const k = Number(s.kg);
+          const r = Number(s.reps);
+          if (!isNaN(k) && k > 0 && (refKg === null || k > refKg)) refKg = k;
+          if (!isNaN(r) && r > 0 && (refReps === null || r > refReps)) refReps = r;
+        });
+        if (refKg !== null || refReps !== null) break;
+      }
+      if (refKg === null && ex.baseAnterior !== null && !isNaN(Number(ex.baseAnterior))) {
+        refKg = Number(ex.baseAnterior);
+      }
+      return { refKg, refReps };
+    }
+
+    // Avalia progressão de uma série específica SOMENTE quando confirmada (checked)
+    function avaliarProgressaoSerieConfirmada(ex, setIdx) {
+      const ckKey = `${state.semana}_${ex.ordem}_${setIdx}`;
+      if (!state.checkedSets[ckKey]) return null;
+
+      const sets = ex.semanas?.[state.semana] || [];
+      const cur = sets[setIdx] || { kg: '', reps: '' };
+      const curKg = Number(cur.kg);
+      const curReps = Number(cur.reps);
+      const { refKg, refReps } = getReferenciaHistorica(ex);
+
+      // Série extra além da prescrição base
+      if (setIdx >= ex.series && ((!isNaN(curKg) && curKg > 0) || (!isNaN(curReps) && curReps > 0))) {
+        return 'Série extra confirmada';
+      }
+
+      // Compara com a mesma série da semana anterior se existir
+      let prevSameKg = refKg;
+      let prevSameReps = refReps;
+      if (state.semana > 1 && ex.semanas?.[state.semana - 1]?.[setIdx]) {
+        const prevSet = ex.semanas[state.semana - 1][setIdx];
+        if (!isNaN(Number(prevSet.kg)) && Number(prevSet.kg) > 0) prevSameKg = Number(prevSet.kg);
+        if (!isNaN(Number(prevSet.reps)) && Number(prevSet.reps) > 0) prevSameReps = Number(prevSet.reps);
+      }
+
+      if (!isNaN(curKg) && curKg > 0 && prevSameKg !== null && curKg > prevSameKg) {
+        return `+${Math.round((curKg - prevSameKg) * 10) / 10} kg confirmados`;
+      }
+      if (!isNaN(curReps) && curReps > 0 && prevSameReps !== null && curReps > prevSameReps && (!isNaN(curKg) ? curKg >= (prevSameKg || 0) : true)) {
+        return `+${curReps - prevSameReps} rep(s) confirmada(s)`;
+      }
+      return null;
+    }
+
+    function contarProgressõesTreino(treino) {
+      if (!treino) return 0;
+      let count = 0;
+      treino.exercicios.forEach(ex => {
+        const totalRows = ex.series + (state.extraSeries[`${state.semana}_${ex.ordem}`] || 0);
+        for (let s = 0; s < totalRows; s++) {
+          if (avaliarProgressaoSerieConfirmada(ex, s)) count++;
+        }
+      });
+      return count;
     }
 
     async function carregarFicha() {
@@ -733,6 +937,7 @@
           state.activeTab = json.treinos[0].letra;
           if (json.treinos[0].exercicios.length > 0) {
             state.openCards[json.treinos[0].exercicios[0].ordem] = true;
+            state.evoSelectedEx = json.treinos[0].exercicios[0].nome;
           }
         }
         document.getElementById('subHeader').textContent = `${json.aluno} · ${json.objetivo}`;
@@ -749,12 +954,14 @@
       let totalSets = 0;
       let doneSets = 0;
       treino.exercicios.forEach(ex => {
-        totalSets += ex.series;
-        for (let s = 0; s < ex.series; s++) {
+        const nSets = ex.series + (state.extraSeries[`${state.semana}_${ex.ordem}`] || 0);
+        totalSets += nSets;
+        for (let s = 0; s < nSets; s++) {
           if (state.checkedSets[`${state.semana}_${ex.ordem}_${s}`]) doneSets++;
         }
       });
-      el.innerHTML = `Progresso de <strong>${treino.titulo}</strong>: <strong>${doneSets}/${totalSets}</strong> séries concluídas`;
+      const prCount = contarProgressõesTreino(treino);
+      el.innerHTML = `Progresso de <strong>${treino.titulo}</strong>: <strong>${doneSets}/${totalSets}</strong> séries · <strong>${prCount}</strong> progressão(ões)`;
     }
 
     function render() {
@@ -796,10 +1003,15 @@
             <div class="session-title">${treino.titulo}${diaTxt}</div>
             <div class="session-foco">${treino.foco || data.objetivo}</div>
           </div>
-          <div class="week-selector">
-            <select onchange="mudarSemana(this.value)">
-              ${[1,2,3,4].map(w => `<option value="${w}" ${state.semana === w ? 'selected' : ''}>SEMANA ${w} DE 4</option>`).join('')}
-            </select>
+          <div class="session-controls">
+            <button id="workoutClockBtn" class="btn-workout-clock ${state.workoutRunning ? 'running' : ''}" onclick="toggleTreinoCronometro()">
+              ${state.workoutRunning ? `● TREINO ${formatClock(state.workoutElapsedSec)}` : (state.workoutElapsedSec > 0 ? `▶ RETOMAR (${formatClock(state.workoutElapsedSec)})` : '▶ INICIAR TREINO')}
+            </button>
+            <div class="week-selector">
+              <select onchange="mudarSemana(this.value)">
+                ${[1,2,3,4].map(w => `<option value="${w}" ${state.semana === w ? 'selected' : ''}>SEMANA ${w} DE 4</option>`).join('')}
+              </select>
+            </div>
           </div>
         </div>
       `;
@@ -810,15 +1022,24 @@
         const descLimpo = formatDescansoDisplay(ex.descanso);
         const mode = state.loadMode[ex.ordem] || 'kg';
         const plateUnit = state.plateConfig[ex.ordem]?.plateKg || 5;
+        const extraN = state.extraSeries[`${state.semana}_${ex.ordem}`] || 0;
+        const totalRows = ex.series + extraN;
         const sets = (ex.semanas && ex.semanas[state.semana]) ? ex.semanas[state.semana] : [];
         const noteKey = `${state.semana}_${ex.ordem}`;
         const postNoteVal = state.postNotes[noteKey] || '';
 
+        // Só exibe badges de aquecimento / reconhecimento se a ficha pedir explicitamente
+        const temAquec = ex.aquec50 && ex.aquec50 !== '—' && ex.aquec50 !== '-';
+        const temReconh = ex.reconh70 && ex.reconh70 !== '—' && ex.reconh70 !== '-';
+
+        let exPrCount = 0;
         let setsRows = '';
-        for (let s = 0; s < ex.series; s++) {
+        for (let s = 0; s < totalRows; s++) {
           const st = sets[s] || { kg: '', reps: '' };
           const ckKey = `${state.semana}_${ex.ordem}_${s}`;
           const isDone = !!state.checkedSets[ckKey];
+          const prMsg = avaliarProgressaoSerieConfirmada(ex, s);
+          if (prMsg) exPrCount++;
 
           if (mode === 'plate') {
             const pm = state.plateMeta[ckKey] || { placa: '', extraKg: '' };
@@ -839,6 +1060,7 @@
                   onchange="atualizarSet('${treino.letra}', '${ex.ordem}', ${s}, 'reps', this.value)" />
                 <button class="btn-check ${isDone ? 'done' : ''}" onclick="toggleCheck('${ckKey}', '${descLimpo}')">✓</button>
               </div>
+              ${prMsg ? `<div class="set-pr-banner">★ Boa! ${prMsg}</div>` : ''}
             `;
           } else {
             setsRows += `
@@ -854,9 +1076,18 @@
                   onchange="atualizarSet('${treino.letra}', '${ex.ordem}', ${s}, 'reps', this.value)" />
                 <button class="btn-check ${isDone ? 'done' : ''}" onclick="toggleCheck('${ckKey}', '${descLimpo}')">✓</button>
               </div>
+              ${prMsg ? `<div class="set-pr-banner">★ Boa! ${prMsg}</div>` : ''}
             `;
           }
         }
+
+        const prBadgeHtml = exPrCount > 0 ? `<span class="pr-tag">+${exPrCount} PR</span>` : '';
+
+        const prepPills = [
+          temAquec ? `<div class="pill-prep">Aquec. 50%: <strong>${ex.aquec50}</strong></div>` : '',
+          temReconh ? `<div class="pill-prep">Reconh. 70%: <strong>${ex.reconh70}</strong></div>` : '',
+          ex.baseAnterior !== null ? `<div class="pill-base">Base: <strong>${ex.baseAnterior} kg</strong></div>` : ''
+        ].filter(Boolean).join('');
 
         const gridHeadClass = mode === 'plate' ? 'sets-grid-head plate-mode' : 'sets-grid-head kg-mode';
         const gridHeadHtml = mode === 'plate'
@@ -865,7 +1096,7 @@
 
         const plateBarHtml = mode === 'plate'
           ? `<div class="plate-calc-hint">
-               <span>Valor de 1 placa: <strong>${plateUnit} kg</strong></span>
+               <span>1 placa = <strong>${plateUnit} kg</strong></span>
                <span>
                  <button class="timer-btn" onclick="ajustarValorPlaca('${ex.ordem}', 4)">4kg</button>
                  <button class="timer-btn" onclick="ajustarValorPlaca('${ex.ordem}', 5)">5kg</button>
@@ -880,18 +1111,15 @@
               <div class="ex-left">
                 <div class="order-badge">${ex.ordem}</div>
                 <div>
-                  <div class="ex-name">${ex.nome}</div>
-                  <div class="ex-meta">${ex.series}× ${repsLimpo} · ${ex.rir} · ${descLimpo} min</div>
+                  <div class="ex-name">${ex.nome}${prBadgeHtml}</div>
+                  <div class="ex-meta">${totalRows}× ${repsLimpo} · ${ex.rir} · ${descLimpo} min</div>
                 </div>
               </div>
               <div class="chevron">▼</div>
             </div>
             <div class="ex-body">
               <div class="info-strip">
-                <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  <div class="pill-rec">70% (3–5): <strong>${ex.reconh70 || '—'}</strong></div>
-                  ${ex.baseAnterior !== null ? `<div class="pill-base">Base: <strong>${ex.baseAnterior} kg</strong></div>` : ''}
-                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">${prepPills}</div>
                 <div class="mode-switch">
                   <button class="mode-btn ${mode === 'kg' ? 'active' : ''}" onclick="alternarModoCarga('${ex.ordem}', 'kg')">KG</button>
                   <button class="mode-btn ${mode === 'plate' ? 'active' : ''}" onclick="alternarModoCarga('${ex.ordem}', 'plate')">PLACA + ADIC.</button>
@@ -904,6 +1132,7 @@
                 <div class="quick-btns">
                   <button class="btn-quick" onclick="puxarBase('${treino.letra}', '${ex.ordem}')">↻ Base/ant.</button>
                   <button class="btn-quick" onclick="repetirSerie1('${treino.letra}', '${ex.ordem}')">= Série 1</button>
+                  <button class="btn-quick" onclick="adicionarSerieExtra('${treino.letra}', '${ex.ordem}')">+ Série</button>
                 </div>
               </div>
               <div class="${gridHeadClass}">${gridHeadHtml}</div>
@@ -911,7 +1140,7 @@
               <div class="post-note-box">
                 <label class="post-note-label" for="note_${ex.ordem}">Observação pós-exercício</label>
                 <textarea class="post-note-input" id="note_${ex.ordem}" rows="2"
-                  placeholder="Como foi a execução, sensação articular, falha ou ajuste na máquina..."
+                  placeholder="Sensação, amplitude, falha ou ajuste do exercício..."
                   onchange="atualizarObsPos('${ex.ordem}', this.value)">${postNoteVal}</textarea>
               </div>
             </div>
@@ -922,23 +1151,119 @@
       main.innerHTML = html;
     }
 
+    function coletarTodosExercicios() {
+      const list = [];
+      (state.data?.treinos || []).forEach(t => {
+        (t.exercicios || []).forEach(ex => {
+          if (!list.some(item => item.nome === ex.nome)) list.push(ex);
+        });
+      });
+      return list;
+    }
+
     function renderEvolucao(container, data) {
-      if (!data.evolucao || data.evolucao.length === 0) {
-        container.innerHTML = '<div class="center-msg">Selecione os exercícios-chave na aba <strong>EVOLUÇÃO DE CARGAS</strong> da planilha para acompanhar aqui.</div>';
+      const allEx = coletarTodosExercicios();
+      if (allEx.length === 0) {
+        container.innerHTML = '<div class="center-msg">Nenhum exercício encontrado na ficha.</div>';
         return;
       }
-      let html = '';
-      data.evolucao.forEach(item => {
-        html += `
-          <div class="evo-card">
-            <div class="ex-name">${item.exercicio}</div>
-            <div class="ex-meta">${item.grupo || ''}</div>
-            <div class="evo-row"><span>Inicial: <strong>${item.inicial || '—'}</strong></span><span>Atual: <strong>${item.atual || '—'}</strong></span></div>
-            <div class="evo-row"><span>Maior: <strong>${item.maior || '—'}</strong></span><span>1RM Est.: <strong>${item.rm1 || '—'}</strong></span></div>
-          </div>
-        `;
+      if (!state.evoSelectedEx || !allEx.some(e => e.nome === state.evoSelectedEx)) {
+        state.evoSelectedEx = allEx[0].nome;
+      }
+      const ex = allEx.find(e => e.nome === state.evoSelectedEx) || allEx[0];
+
+      // Calcula carga máxima e 1RM estimado (Epley: kg * (1 + reps/30)) por semana 1..4
+      const pts = [1, 2, 3, 4].map(w => {
+        const arr = ex.semanas?.[w] || [];
+        let maxKg = 0;
+        let best1rm = 0;
+        arr.forEach(s => {
+          const k = Number(s.kg);
+          const r = Number(s.reps);
+          if (!isNaN(k) && k > 0) {
+            if (k > maxKg) maxKg = k;
+            const rm = (!isNaN(r) && r > 0) ? k * (1 + r / 30) : k;
+            if (rm > best1rm) best1rm = rm;
+          }
+        });
+        return { w, kg: maxKg, rm1: Math.round(best1rm * 10) / 10 };
       });
-      container.innerHTML = html;
+
+      const validPts = pts.filter(p => p.kg > 0);
+      const firstKg = validPts.length > 0 ? validPts[0].kg : (ex.baseAnterior || 0);
+      const lastKg = validPts.length > 0 ? validPts[validPts.length - 1].kg : 0;
+      const peakKg = Math.max(0, ...pts.map(p => p.kg));
+      const peak1rm = Math.max(0, ...pts.map(p => p.rm1));
+
+      let progMediaPct = '0,0%';
+      if (validPts.length >= 2 && validPts[0].kg > 0) {
+        const diffs = [];
+        for (let i = 1; i < validPts.length; i++) {
+          diffs.push(((validPts[i].kg - validPts[i - 1].kg) / validPts[i - 1].kg) * 100);
+        }
+        const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+        progMediaPct = (avg >= 0 ? '+' : '') + avg.toFixed(1).replace('.', ',') + '%';
+      }
+
+      // SVG Line Chart (4 semanas)
+      const svgW = 560, svgH = 180, padL = 42, padR = 20, padT = 18, padB = 28;
+      const maxVal = Math.max(10, peakKg * 1.15);
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+
+      const coords = pts.map((p, idx) => {
+        const x = padL + (idx / 3) * plotW;
+        const y = padT + plotH - (p.kg / maxVal) * plotH;
+        return { ...p, x, y };
+      });
+      const polyPoints = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const circlesHtml = coords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="5" fill="#FFC300" stroke="#000814" stroke-width="2" />
+        <text x="${c.x}" y="${Math.max(12, c.y - 9)}" fill="#FFD60A" font-size="11" font-weight="bold" text-anchor="middle">${c.kg > 0 ? c.kg + 'kg' : '—'}</text>
+        <text x="${c.x}" y="${svgH - 8}" fill="#94A3B8" font-size="11" font-weight="bold" text-anchor="middle">S${c.w}</text>
+      `).join('');
+
+      const optionsHtml = allEx.map(item =>
+        `<option value="${item.nome.replace(/"/g, '&quot;')}" ${item.nome === ex.nome ? 'selected' : ''}>${item.ordem} · ${item.nome}</option>`
+      ).join('');
+
+      container.innerHTML = `
+        <div class="evo-card">
+          <div class="session-title">EVOLUÇÃO POR EXERCÍCIO</div>
+          <div class="session-foco">Escolha qualquer exercício da ficha para ver a curva de carga e progressão média.</div>
+          <select class="evo-select" onchange="selecionarExEvolucao(this.value)">${optionsHtml}</select>
+          <div style="margin-top:14px; background:rgba(0,8,20,0.55); border-radius:12px; padding:8px;">
+            <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; height:auto; display:block;">
+              <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <polyline fill="none" stroke="#FFC300" stroke-width="3" points="${polyPoints}" />
+              ${circlesHtml}
+            </svg>
+          </div>
+          <div class="evo-stats-grid">
+            <div class="evo-stat-box">
+              <div class="evo-stat-lbl">PROGRESSÃO MÉDIA</div>
+              <div class="evo-stat-val">${progMediaPct}</div>
+            </div>
+            <div class="evo-stat-box">
+              <div class="evo-stat-lbl">1RM ESTIMADO</div>
+              <div class="evo-stat-val">${peak1rm > 0 ? peak1rm + ' kg' : '—'}</div>
+            </div>
+            <div class="evo-stat-box">
+              <div class="evo-stat-lbl">INICIAL / ATUAL</div>
+              <div class="evo-stat-val">${firstKg || '—'} → ${lastKg || '—'} kg</div>
+            </div>
+            <div class="evo-stat-box">
+              <div class="evo-stat-lbl">MAIOR CARGA</div>
+              <div class="evo-stat-val">${peakKg > 0 ? peakKg + ' kg' : '—'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selecionarExEvolucao(nome) {
+      state.evoSelectedEx = nome;
+      render();
     }
 
     function mudarAba(letra) {
@@ -961,8 +1286,16 @@
       state.checkedSets[key] = agoraMarcado;
       render();
       if (agoraMarcado) {
-        iniciarTimer(descansoMin);
+        iniciarRestTimer(descansoMin);
       }
+    }
+
+    function adicionarSerieExtra(letra, ordem) {
+      const k = `${state.semana}_${ordem}`;
+      state.extraSeries[k] = (state.extraSeries[k] || 0) + 1;
+      salvarRascunhoLocal();
+      render();
+      showToast('Série extra adicionada ao exercício!');
     }
 
     function alternarModoCarga(ordem, novoModo) {
@@ -974,16 +1307,17 @@
 
     function ajustarValorPlaca(ordem, kgPorPlaca) {
       state.plateConfig[ordem] = { plateKg: kgPorPlaca };
-      // Recalcula kg total das séries deste exercício na semana atual
       const treino = state.data?.treinos.find(t => t.letra === state.activeTab);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (ex) {
-        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
-        for (let s = 0; s < ex.series; s++) {
+        const totalRows = ex.series + (state.extraSeries[`${state.semana}_${ordem}`] || 0);
+        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
+        for (let s = 0; s < totalRows; s++) {
           const pm = state.plateMeta[`${state.semana}_${ordem}_${s}`];
           if (pm && (pm.placa !== '' || pm.extraKg !== '')) {
             const pl = Number(pm.placa) || 0;
             const ad = Number(pm.extraKg) || 0;
+            ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
             ex.semanas[state.semana][s].kg = Math.round((pl * kgPorPlaca + ad) * 10) / 10;
           }
         }
@@ -1008,7 +1342,8 @@
       const treino = state.data.treinos.find(t => t.letra === letra);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (ex) {
-        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
+        ex.semanas[state.semana][setIdx] = ex.semanas[state.semana][setIdx] || { kg: '', reps: '' };
         ex.semanas[state.semana][setIdx].kg = totalKg;
       }
       salvarRascunhoLocal();
@@ -1018,7 +1353,8 @@
       const treino = state.data.treinos.find(t => t.letra === letra);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (!ex) return;
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
+      ex.semanas[state.semana][setIdx] = ex.semanas[state.semana][setIdx] || { kg: '', reps: '' };
       ex.semanas[state.semana][setIdx][campo] = valor === '' ? '' : Number(valor);
       salvarRascunhoLocal();
     }
@@ -1027,11 +1363,13 @@
       const treino = state.data.treinos.find(t => t.letra === letra);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (!ex) return;
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+      const totalRows = ex.series + (state.extraSeries[`${state.semana}_${ordem}`] || 0);
+      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
       const s1 = ex.semanas[state.semana][0] || { kg: '', reps: '' };
       const pm1 = state.plateMeta[`${state.semana}_${ordem}_0`];
 
-      for (let s = 1; s < ex.series; s++) {
+      for (let s = 1; s < totalRows; s++) {
+        ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
         if (s1.kg !== '' && s1.kg !== undefined) {
           ex.semanas[state.semana][s].kg = s1.kg;
         }
@@ -1055,8 +1393,9 @@
         if (ant.some(s => s.kg !== '' || s.reps !== '')) refSets = ant;
       }
 
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [{},{},{},{}];
+      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
       for (let s = 0; s < ex.series; s++) {
+        ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
         if (refSets && refSets[s]) {
           ex.semanas[state.semana][s].kg = refSets[s].kg;
           ex.semanas[state.semana][s].reps = refSets[s].reps;
@@ -1074,10 +1413,223 @@
       salvarRascunhoLocal();
     }
 
+    function carregarFotoFundo(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.customBgImg = img;
+          desenharStoryCanvas();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function abrirResumoFinal() {
+      if (state.workoutRunning) {
+        state.workoutRunning = false;
+        clearInterval(workoutClockInterval);
+        renderSessionHeaderButtons();
+      }
+      document.getElementById('resumoModal').classList.add('open');
+      desenharStoryCanvas();
+    }
+
+    function fecharResumoFinal() {
+      document.getElementById('resumoModal').classList.remove('open');
+    }
+
+    function desenharStoryCanvas() {
+      const canvas = document.getElementById('storyCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+
+      // Fundo base (#000814 -> #001D3D) ou foto enviada pelo aluno
+      if (state.customBgImg) {
+        const img = state.customBgImg;
+        const scale = Math.max(W / img.width, H / img.height);
+        const nw = img.width * scale, nh = img.height * scale;
+        ctx.drawImage(img, (W - nw) / 2, (H - nh) / 2, nw, nh);
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, 'rgba(0, 8, 20, 0.72)');
+        grad.addColorStop(0.5, 'rgba(0, 29, 61, 0.78)');
+        grad.addColorStop(1, 'rgba(0, 8, 20, 0.92)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#000814');
+        grad.addColorStop(0.55, '#001D3D');
+        grad.addColorStop(1, '#000814');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const treino = state.data?.treinos.find(t => t.letra === state.activeTab) || state.data?.treinos[0];
+      let volumeTotalKg = 0;
+      let seriesFeitas = 0;
+      const mainMuscles = new Set();
+      const synMuscles = new Set();
+
+      (treino?.exercicios || []).forEach(ex => {
+        const totalRows = ex.series + (state.extraSeries[`${state.semana}_${ex.ordem}`] || 0);
+        const sets = ex.semanas?.[state.semana] || [];
+        let exHasSet = false;
+        for (let s = 0; s < totalRows; s++) {
+          const ck = state.checkedSets[`${state.semana}_${ex.ordem}_${s}`];
+          const st = sets[s] || {};
+          const kg = Number(st.kg) || 0;
+          const reps = Number(st.reps) || 0;
+          if (ck || (kg > 0 && reps > 0)) {
+            seriesFeitas++;
+            exHasSet = true;
+            if (kg > 0 && reps > 0) volumeTotalKg += kg * reps;
+          }
+        }
+        if (exHasSet || sets.some(x => Number(x.kg) > 0)) {
+          const mInfo = EX_MUSCLE_MAP[ex.nome];
+          if (mInfo) {
+            if (mInfo.alvo) mainMuscles.add(mInfo.alvo);
+            (mInfo.sin || []).forEach(sm => synMuscles.add(sm));
+          }
+        }
+      });
+
+      // Remove músculos que já são principais da lista de exclusivamente sinergistas
+      synMuscles.forEach(sm => {
+        if (mainMuscles.has(sm)) synMuscles.delete(sm);
+      });
+
+      const prCount = contarProgressõesTreino(treino);
+      const duracaoTxt = state.workoutElapsedSec > 0 ? formatClock(state.workoutElapsedSec) : 'Sessão concluída';
+
+      // Faixa superior + logo embutida
+      ctx.fillStyle = 'rgba(0, 29, 61, 0.9)';
+      ctx.fillRect(64, 96, W - 128, 170);
+      ctx.strokeStyle = '#FFC300';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(64, 96, W - 128, 170);
+
+      const logoEl = document.querySelector('.brand-logo-img');
+      if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+        const maxLW = 540, maxLH = 76;
+        const sc = Math.min(maxLW / logoEl.naturalWidth, maxLH / logoEl.naturalHeight);
+        const lw = logoEl.naturalWidth * sc, lh = logoEl.naturalHeight * sc;
+        ctx.drawImage(logoEl, 100, 122, lw, lh);
+      }
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 26px sans-serif';
+      ctx.fillText(`${(state.data?.aluno || 'ALUNO').toUpperCase()} · ${treino?.titulo || 'TREINO'}`, 100, 232);
+
+      // Métricas principais (2x2)
+      const cards = [
+        { lbl: 'VOLUME TOTAL', val: `${Math.round(volumeTotalKg).toLocaleString('pt-BR')} kg` },
+        { lbl: 'SÉRIES FEITAS', val: `${seriesFeitas} séries` },
+        { lbl: 'DURAÇÃO', val: duracaoTxt },
+        { lbl: 'PROGRESSÕES', val: `${prCount} PR(s)` }
+      ];
+
+      cards.forEach((c, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = 64 + col * 488;
+        const cy = 320 + row * 230;
+        ctx.fillStyle = 'rgba(0, 29, 61, 0.88)';
+        ctx.fillRect(cx, cy, 464, 200);
+        ctx.strokeStyle = 'rgba(255, 195, 0, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx, cy, 464, 200);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '800 24px sans-serif';
+        ctx.fillText(c.lbl, cx + 28, cy + 62);
+
+        ctx.fillStyle = '#FFD60A';
+        ctx.font = '900 48px sans-serif';
+        ctx.fillText(c.val, cx + 28, cy + 142);
+      });
+
+      // Músculos trabalhados: Tom Alto (Alvo) vs Tom Médio (Sinergistas)
+      const mBoxY = 820, mBoxH = 820;
+      ctx.fillStyle = 'rgba(0, 29, 61, 0.88)';
+      ctx.fillRect(64, mBoxY, W - 128, mBoxH);
+      ctx.strokeStyle = '#FFC300';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(64, mBoxY, W - 128, mBoxH);
+
+      ctx.fillStyle = '#FFC300';
+      ctx.font = '900 32px sans-serif';
+      ctx.fillText('MÚSCULOS TRABALHADOS NO DIA', 104, mBoxY + 66);
+
+      ctx.fillStyle = '#FFD60A';
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText('FOCO PRINCIPAL (TOM ALTO)', 104, mBoxY + 132);
+
+      const mainArr = Array.from(mainMuscles);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '800 30px sans-serif';
+      ctx.fillText(mainArr.length > 0 ? mainArr.join(' · ') : 'Conforme ficha do dia', 104, mBoxY + 180);
+
+      ctx.fillStyle = '#60A5FA';
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText('SINERGISTAS (TOM MÉDIO)', 104, mBoxY + 275);
+
+      const synArr = Array.from(synMuscles);
+      ctx.fillStyle = '#93C5FD';
+      ctx.font = '700 28px sans-serif';
+      const synText = synArr.length > 0 ? synArr.join(' · ') : '—';
+      // Quebra linha simples se longo
+      const midIdx = Math.ceil(synArr.length / 2);
+      if (synArr.length > 4) {
+        ctx.fillText(synArr.slice(0, midIdx).join(' · '), 104, mBoxY + 322);
+        ctx.fillText(synArr.slice(midIdx).join(' · '), 104, mBoxY + 362);
+      } else {
+        ctx.fillText(synText, 104, mBoxY + 322);
+      }
+
+      // Rodapé do story
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 24px sans-serif';
+      ctx.fillText('TEAM BERTASSOLI · CONSULTORIA DE TREINAMENTO', 104, H - 130);
+    }
+
+    function baixarStoryPNG() {
+      const canvas = document.getElementById('storyCanvas');
+      const link = document.createElement('a');
+      link.download = `team-bertassoli-treino-${state.activeTab.toLowerCase()}-story.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Arte Stories salva em PNG!');
+    }
+
+    async function compartilharStory() {
+      const canvas = document.getElementById('storyCanvas');
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], 'team-bertassoli-story.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Team Bertassoli · Resumo do Treino',
+            text: 'Treino concluído na Team Bertassoli!'
+          });
+        } else {
+          baixarStoryPNG();
+        }
+      } catch (e) {
+        baixarStoryPNG();
+      }
+    }
+
     async function salvarSemana() {
       const btn = document.getElementById('btnSave');
       btn.disabled = true;
-      btn.textContent = 'SALVANDO NA PLANILHA...';
+      btn.textContent = 'SALVANDO...';
 
       try {
         const treino = state.data.treinos.find(t => t.letra === state.activeTab);
@@ -1110,7 +1662,7 @@
         showToast('Erro: ' + err.message, 4500);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'SALVAR SEMANA NA FICHA';
+        btn.textContent = 'SALVAR SEMANA';
       }
     }
 
