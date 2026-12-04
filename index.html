@@ -999,16 +999,22 @@
 
     function getSemanaDoTreino(letra, exList) {
       if (state.sessionWeekMap[letra]) return state.sessionWeekMap[letra];
-      const baseSem = Number(state.data?.semanaAtiva) || 1;
-      // Verifica se já existem séries preenchidas nesse treino na semana base
-      const hasDataInBase = (exList || []).some(ex => {
-        const arr = ex.semanas?.[baseSem] || [];
-        return arr.some(s => (Number(s.kg) > 0) || (Number(s.reps) > 0));
-      });
-      // Se o treino ainda não foi feito na semana base e baseSem > 1, mantém na semana atual sem forçar avanço indevido
-      const sem = Math.min(4, Math.max(1, baseSem));
-      state.sessionWeekMap[letra] = sem;
-      return sem;
+      // Calcula automaticamente a próxima semana (1 a 4) com base apenas nas semanas já preenchidas DESTE treino específico
+      let nextSem = 1;
+      for (let w = 1; w <= 4; w++) {
+        const temRegistroNaSemana = (exList || []).some(ex => {
+          const arr = ex.semanas?.[w] || [];
+          return arr.some(s => (Number(s.kg) > 0) || (Number(s.reps) > 0));
+        });
+        if (temRegistroNaSemana) {
+          nextSem = Math.min(4, w + 1);
+        } else {
+          nextSem = w;
+          break;
+        }
+      }
+      state.sessionWeekMap[letra] = nextSem;
+      return nextSem;
     }
 
     function formatClock(sec) {
