@@ -15,12 +15,11 @@
       --bg: #000814;
       --surface: #001D3D;
       --surface-2: #003566;
-      --surface-elevated: #03254C;
       --border: rgba(255, 195, 0, 0.24);
       --border-subtle: rgba(248, 250, 252, 0.08);
       --accent: #FFC300;
       --accent-bright: #FFD60A;
-      --accent-soft: rgba(255, 195, 0, 0.13);
+      --accent-soft: rgba(255, 195, 0, 0.14);
       --text: #F8FAFC;
       --cream: #F5F3EC;
       --muted: #94A3B8;
@@ -35,7 +34,7 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 132px;
+      padding-bottom: 146px;
       -webkit-font-smoothing: antialiased;
     }
     header {
@@ -45,37 +44,29 @@
       background: rgba(0, 8, 20, 0.94);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px 10px;
+      padding: 12px 16px;
     }
     .top-bar {
       max-width: 680px;
-      margin: 0 auto 10px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
     .brand-logo-svg {
-      height: 36px;
+      height: 34px;
       width: auto;
       display: block;
       flex-shrink: 0;
     }
-    .brand-divider {
-      width: 1px;
-      height: 26px;
-      background: rgba(255, 195, 0, 0.28);
-      flex-shrink: 0;
-    }
-    .brand-info {
-      min-width: 0;
-    }
+    .brand-info { min-width: 0; }
     .brand-aluno {
       font-size: 13px;
       font-weight: 700;
@@ -88,7 +79,6 @@
       font-size: 11px;
       color: var(--muted);
       font-weight: 500;
-      margin-top: 1px;
     }
     .btn-config {
       background: rgba(0, 29, 61, 0.85);
@@ -98,45 +88,8 @@
       padding: 7px 11px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       cursor: pointer;
       flex-shrink: 0;
-      transition: 0.15s ease;
-    }
-    .btn-config:hover {
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
-    }
-    .tabs {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 0 0 auto;
-      min-width: 88px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #000814;
-      font-weight: 800;
     }
     main {
       max-width: 680px;
@@ -144,61 +97,151 @@
       padding: 14px 14px 24px;
     }
 
-    /* Session Hero Card */
+    /* Hoje View */
+    .today-hero {
+      background: linear-gradient(155deg, #00234B 0%, #00152E 100%);
+      border: 1px solid rgba(255, 195, 0, 0.24);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+    }
+    .today-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .today-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.02;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin: 6px 0 6px;
+    }
+    .today-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn-primary-cta {
+      margin-top: 14px;
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #000814;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-primary-cta.running {
+      background: var(--accent-bright);
+    }
+    .today-ex-item {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .today-ex-name { font-size: 14px; font-weight: 700; color: var(--cream); }
+    .today-ex-spec { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .today-ex-ref {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .coach-note-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 195, 0, 0.25);
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+    .coach-note-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .coach-note-txt {
+      font-size: 13px;
+      color: #E2E8F0;
+      line-height: 1.5;
+    }
+
+    /* Treino View */
+    .session-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+    .session-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000814;
+      font-weight: 800;
+    }
     .session-hero {
       background: linear-gradient(155deg, #00234B 0%, #00152E 100%);
       border: 1px solid rgba(255, 195, 0, 0.22);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-    .session-hero::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 16px;
-      right: 16px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.65;
+      padding: 15px 16px;
+      margin-bottom: 12px;
     }
     .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
     }
     .hero-kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--accent);
     }
-    .week-selector {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(0, 8, 20, 0.6);
-      border: 1px solid rgba(255, 195, 0, 0.35);
+    .hero-week-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cream);
+      background: rgba(0, 8, 20, 0.55);
+      border: 1px solid rgba(255, 195, 0, 0.3);
       border-radius: 999px;
       padding: 4px 10px;
-    }
-    .week-selector select {
-      background: transparent;
-      border: none;
-      color: var(--cream);
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.4px;
-      outline: none;
-      cursor: pointer;
-    }
-    .week-selector select option {
-      background: var(--surface);
-      color: var(--text);
     }
     .hero-title {
       font-family: var(--font-display);
@@ -206,10 +249,9 @@
       font-weight: 800;
       font-size: 28px;
       line-height: 1.05;
-      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: var(--cream);
-      margin: 0;
+      margin: 6px 0 0;
     }
     .hero-meta-row {
       display: flex;
@@ -224,27 +266,22 @@
     .hero-stats {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 12px;
       color: var(--muted);
-      font-weight: 500;
     }
-    .hero-stats strong {
-      color: var(--cream);
-      font-weight: 700;
-    }
+    .hero-stats strong { color: var(--cream); }
     .btn-workout-clock {
       background: var(--accent);
       border: none;
       color: #000814;
-      border-radius: 11px;
-      padding: 9px 16px;
-      font-size: 12px;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.4px;
       cursor: pointer;
       font-variant-numeric: tabular-nums;
-      transition: 0.15s ease;
     }
     .btn-workout-clock.running {
       background: var(--accent-bright);
@@ -255,7 +292,6 @@
       color: var(--accent-bright);
       border: 1px solid var(--accent);
     }
-
     .view-banner {
       background: rgba(0, 29, 61, 0.5);
       border: 1px solid rgba(255, 195, 0, 0.22);
@@ -275,14 +311,9 @@
       border-radius: var(--radius);
       margin-bottom: 10px;
       overflow: hidden;
-      transition: border-color 0.15s ease;
     }
-    .ex-card.open {
-      border-color: rgba(255, 195, 0, 0.55);
-    }
-    .ex-card.completed {
-      border-color: rgba(34, 197, 94, 0.35);
-    }
+    .ex-card.open { border-color: rgba(255, 195, 0, 0.55); }
+    .ex-card.completed { border-color: rgba(34, 197, 94, 0.35); }
     .ex-header {
       padding: 13px 14px;
       display: flex;
@@ -333,10 +364,7 @@
       align-items: center;
       gap: 6px;
     }
-    .ex-last-ref {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .ex-last-ref { color: var(--accent); font-weight: 600; }
     .pr-tag {
       display: inline-block;
       margin-left: 6px;
@@ -364,9 +392,7 @@
       padding: 0 14px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .ex-card.open .ex-body {
-      display: block;
-    }
+    .ex-card.open .ex-body { display: block; }
     .info-strip {
       display: flex;
       flex-wrap: wrap;
@@ -415,10 +441,7 @@
       background: var(--accent);
       color: #000814;
     }
-    .mode-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .mode-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .obs-box {
       background: rgba(255, 195, 0, 0.06);
       border-left: 3px solid var(--accent);
@@ -443,11 +466,7 @@
       letter-spacing: 0.8px;
       color: var(--muted);
     }
-    .quick-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-quick {
       background: var(--accent-soft);
       border: 1px solid rgba(255, 195, 0, 0.4);
@@ -458,10 +477,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-quick:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-quick:disabled { opacity: 0.45; cursor: not-allowed; }
     .sets-grid-head {
       display: grid;
       gap: 6px;
@@ -544,10 +560,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .btn-check:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-check:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-check.done {
       background: rgba(34, 197, 94, 0.18);
       border-color: var(--success);
@@ -585,7 +598,7 @@
       cursor: not-allowed;
     }
 
-    /* Footer & Rest Timer */
+    /* Footer & Save Bar */
     .timer-banner {
       display: none;
       align-items: center;
@@ -594,8 +607,8 @@
       background: var(--surface-2);
       border: 1px solid var(--accent);
       border-radius: 12px;
-      padding: 8px 14px;
-      margin-bottom: 8px;
+      padding: 7px 13px;
+      margin-bottom: 6px;
       font-size: 12px;
     }
     .timer-banner.active { display: flex; }
@@ -627,43 +640,73 @@
       font-weight: 600;
     }
     .session-progress strong { color: var(--accent); }
-    .footer-bar {
+    .save-wrap {
+      width: 100%;
+      max-width: 680px;
+      padding: 8px 14px 10px;
+      background: rgba(0, 8, 20, 0.96);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .btn-save {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #000814;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    .btn-save:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Bottom Navigation (Hoje, Treino, Evolução, Coach) */
+    .bottom-nav {
+      width: 100%;
+      background: rgba(0, 8, 20, 0.98);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 195, 0, 0.18);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .nav-item .nav-ico { font-size: 14px; line-height: 1; }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+    .footer-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(0, 8, 20, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 10px 16px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-    .footer-inner {
-      width: 100%;
-      max-width: 680px;
-    }
-    .btn-save {
-      width: 100%;
-      height: 48px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #000814;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .btn-save:hover:not(:disabled) {
-      background: var(--accent-bright);
-    }
-    .btn-save:disabled {
-      opacity: 0.6;
-      cursor: wait;
     }
 
     /* Evolution Tab */
@@ -708,29 +751,20 @@
       line-height: 1;
       color: var(--accent);
     }
-    .evo-delta-pill {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-bright);
-    }
+    .evo-delta-pill { font-size: 12px; font-weight: 800; color: var(--accent-bright); }
     .evo-stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 12px;
     }
-    .evo-stat-box {{
+    .evo-stat-box {
       background: rgba(0, 8, 20, 0.58);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 11px 12px;
-    }}
-    .evo-stat-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 700;
-      letter-spacing: 0.5px;
     }
+    .evo-stat-lbl { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
     .evo-stat-val {
       font-family: var(--font-display);
       font-style: italic;
@@ -811,7 +845,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s ease;
     }
     .rpe-pill.active {
       background: var(--accent-soft);
@@ -832,7 +865,7 @@
     }
     .toast {
       position: fixed;
-      top: 78px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--surface-2);
@@ -854,7 +887,6 @@
     <div class="top-bar">
       <div class="brand">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 407 143" class="brand-logo-svg" aria-label="TEAM BERTASSOLI"><g transform="translate(-3 -2.5)"><circle cx="50" cy="45" r="40" fill="none" stroke="#F5F3EC" stroke-width="5"/><g transform="translate(40.8 24.0) scale(1.05) skewX(-12)"><path fill="#FFC300" fill-rule="evenodd" d="M0 0 L18 0 L26 7 L26 15 L22 20 L26 25 L26 33 L18 40 L0 40 Z M9 8 L17 8 L17 14 L9 14 Z M9 26 L17 26 L17 32 L9 32 Z"/></g><path fill="none" stroke="#F5F3EC" stroke-linejoin="miter" stroke-width="9" d="M50 86 L68 74 L85 62"/><path fill="none" stroke="#F5F3EC" stroke-linejoin="miter" stroke-width="8" d="M44 86 L34 84 L27 77"/><polygon fill="#F5F3EC" stroke="#000814" stroke-width="1.8" stroke-linejoin="miter" points="19,106 22,94 30,84 44,80 54,84 58,96 52,108 44,116 30,116 20,114"/><polygon fill="#F5F3EC" stroke="#000814" stroke-width="1.8" stroke-linejoin="miter" points="55,82 63,79 68,86 66,95 59,98 54,92"/><path fill="none" stroke="#F5F3EC" stroke-linejoin="miter" stroke-width="14" d="M40 112 L64 116 L62 131"/><polygon fill="#F5F3EC" points="56,130 72,130 77,135 56,135"/><path fill="none" stroke="#F5F3EC" stroke-linejoin="miter" stroke-width="13" d="M30 114 L22 130 L7 133"/><path d="M30 116 L44 116 M44 82 L52 96" stroke="#000814" stroke-width="1.6" fill="none"/></g><g transform="translate(122 34.2) scale(0.95)"><path transform="translate(9.00 14) scale(0.00488 -0.00488)" fill="#FFC300" d="M83 1265H543V0H810V1265H1269V1490H83Z"/><path transform="translate(24.60 14) scale(0.00488 -0.00488)" fill="#FFC300" d="M150 0H1122V225H417V641H1066V863H417V1265H1118V1490H150Z"/><path transform="translate(39.66 14) scale(0.00488 -0.00488)" fill="#FFC300" d="M50 0H342L464 369H1021L1148 0H1441L909 1490H570ZM535 584 598 774C639 907 684 1074 737 1282C792 1076 839 911 883 774L948 584Z"/><path transform="translate(55.93 14) scale(0.00488 -0.00488)" fill="#FFC300" d="M150 0H412V752C412 865 406 1071 402 1240C457 1048 517 849 552 752L831 0H1058L1333 752C1368 852 1431 1057 1482 1248C1479 1071 1473 863 1473 752V0H1739V1490H1336L1056 721C1027 632 981 448 946 301C912 450 865 633 835 721L552 1490H150Z"/><g transform="translate(9 24) scale(0.95) skewX(-12)"><path transform="translate(0 0)" fill="#FFC300" fill-rule="evenodd" d="M0 0 L18 0 L26 7 L26 15 L22 20 L26 25 L26 33 L18 40 L0 40 Z M9 8 L17 8 L17 14 L9 14 Z M9 26 L17 26 L17 32 L9 32 Z"/><path transform="translate(31 0)" fill="#F5F3EC" fill-rule="evenodd" d="M0 0 L26 0 L26 8 L9 8 L9 16 L22 16 L22 24 L9 24 L9 32 L26 32 L26 40 L0 40 Z"/><path transform="translate(62 0)" fill="#F5F3EC" fill-rule="evenodd" d="M0 0 L18 0 L26 7 L26 17 L21 22 L26 40 L17 40 L13 25 L9 25 L9 40 L0 40 Z M9 8 L17 8 L17 17 L9 17 Z"/><path transform="translate(93 0)" fill="#F5F3EC" fill-rule="evenodd" d="M0 0 L26 0 L26 8 L17.5 8 L17.5 40 L8.5 40 L8.5 8 L0 8 Z"/><path transform="translate(124 0)" fill="#F5F3EC" fill-rule="evenodd" d="M9 0 L17 0 L26 40 L17 40 L16 32 L10 32 L9 40 L0 40 Z M11.4 24 L14.6 24 L13 14 Z"/><path transform="translate(155 0)" fill="#F5F3EC" fill-rule="evenodd" d="M7 0 L26 0 L26 8 L10 8 L10 15 L19 15 L26 22 L26 33 L19 40 L0 40 L0 32 L16 32 L16 25 L7 25 L0 18 L0 7 Z"/><path transform="translate(186 0)" fill="#F5F3EC" fill-rule="evenodd" d="M7 0 L26 0 L26 8 L10 8 L10 15 L19 15 L26 22 L26 33 L19 40 L0 40 L0 32 L16 32 L16 25 L7 25 L0 18 L0 7 Z"/><path transform="translate(217 0)" fill="#F5F3EC" fill-rule="evenodd" d="M7 0 L19 0 L26 7 L26 33 L19 40 L7 40 L0 33 L0 7 Z M9 9 L17 9 L17 31 L9 31 Z"/><path transform="translate(248 0)" fill="#F5F3EC" fill-rule="evenodd" d="M0 0 L9 0 L9 32 L26 32 L26 40 L0 40 Z"/><path transform="translate(279 0)" fill="#F5F3EC" fill-rule="evenodd" d="M0 0 L9 0 L9 40 L0 40 Z"/></g></g></svg>
-        <div class="brand-divider"></div>
         <div class="brand-info">
           <div class="brand-aluno" id="headerAluno">Team Bertassoli</div>
           <div class="brand-obj" id="subHeader">Carregando ficha...</div>
@@ -862,26 +894,50 @@
       </div>
       <button class="btn-config" onclick="copiarLink()">⚙ Link</button>
     </div>
-    <div class="tabs" id="tabsBar"></div>
   </header>
 
   <main id="appMain">
     <div class="center-msg">Conectando com a planilha do aluno...</div>
   </main>
 
-  <div class="footer-bar" id="footerBar" style="display:none;">
-    <div class="footer-inner">
-      <div class="timer-banner" id="timerBanner">
-        <div>Descanso: <span class="timer-val" id="timerDisplay">02:00</span></div>
-        <div class="timer-actions">
-          <button class="timer-btn" onclick="ajustarTimer(-15)">-15s</button>
-          <button class="timer-btn" onclick="ajustarTimer(15)">+15s</button>
-          <button class="timer-btn" onclick="pararTimer()">✕</button>
+  <div class="footer-dock">
+    <div id="treinoActionArea" style="width:100%; display:none; flex-direction:column; align-items:center;">
+      <div style="width:100%; max-width:680px; padding:0 14px;">
+        <div class="timer-banner" id="timerBanner">
+          <div>Descanso: <span class="timer-val" id="timerDisplay">02:00</span></div>
+          <div class="timer-actions">
+            <button class="timer-btn" onclick="ajustarTimer(-15)">-15s</button>
+            <button class="timer-btn" onclick="ajustarTimer(15)">+15s</button>
+            <button class="timer-btn" onclick="pararTimer()">✕</button>
+          </div>
         </div>
+        <div class="session-progress" id="sessionProgress"></div>
       </div>
-      <div class="session-progress" id="sessionProgress"></div>
-      <button class="btn-save" id="btnSaveAndFinish" onclick="finalizarESalvarTreino()">FINALIZAR TREINO E SALVAR</button>
+      <div class="save-wrap">
+        <button class="btn-save" id="btnSaveAndFinish" onclick="finalizarESalvarTreino()">FINALIZAR TREINO E SALVAR</button>
+      </div>
     </div>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" id="nav-hoje" onclick="mudarSecao('hoje')">
+          <span class="nav-ico">⌂</span>
+          <span>Hoje</span>
+        </button>
+        <button class="nav-item" id="nav-treino" onclick="mudarSecao('treino')">
+          <span class="nav-ico">◈</span>
+          <span>Treino</span>
+        </button>
+        <button class="nav-item" id="nav-evolucao" onclick="mudarSecao('evolucao')">
+          <span class="nav-ico">↗</span>
+          <span>Evolução</span>
+        </button>
+        <button class="nav-item" id="nav-coach" onclick="mudarSecao('coach')">
+          <span class="nav-ico">✎</span>
+          <span>Coach</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <div class="modal-backdrop" id="resumoModal">
@@ -921,8 +977,9 @@
 
     let state = {
       data: null,
-      activeTab: 'A',
-      semana: 1,
+      activeNav: 'hoje',     // 'hoje' | 'treino' | 'evolucao' | 'coach'
+      activeSession: 'A',
+      sessionWeekMap: {},    // letra -> semana automática daquele treino
       openCards: {},
       checkedSets: {},
       loadMode: {},
@@ -939,6 +996,20 @@
     let restTimerInterval = null;
     let restSecondsLeft = 0;
     let workoutClockInterval = null;
+
+    function getSemanaDoTreino(letra, exList) {
+      if (state.sessionWeekMap[letra]) return state.sessionWeekMap[letra];
+      const baseSem = Number(state.data?.semanaAtiva) || 1;
+      // Verifica se já existem séries preenchidas nesse treino na semana base
+      const hasDataInBase = (exList || []).some(ex => {
+        const arr = ex.semanas?.[baseSem] || [];
+        return arr.some(s => (Number(s.kg) > 0) || (Number(s.reps) > 0));
+      });
+      // Se o treino ainda não foi feito na semana base e baseSem > 1, mantém na semana atual sem forçar avanço indevido
+      const sem = Math.min(4, Math.max(1, baseSem));
+      state.sessionWeekMap[letra] = sem;
+      return sem;
+    }
 
     function formatClock(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -958,6 +1029,8 @@
           state.workoutElapsedSec = Math.floor((Date.now() - state.workoutStartMs) / 1000);
           const el = document.getElementById('workoutClockBtn');
           if (el) el.textContent = `● EM TREINO · ${formatClock(state.workoutElapsedSec)}`;
+          const cta = document.getElementById('todayCtaBtn');
+          if (cta) cta.textContent = `● EM TREINO · ${formatClock(state.workoutElapsedSec)}`;
         }, 1000);
         render();
         showToast('Treino iniciado! Séries liberadas.');
@@ -1039,15 +1112,17 @@
       return String(val).trim();
     }
 
-    function draftKey() {
-      return `tb_draft_${SHEET_ID}_s${state.semana}`;
+    function draftKey(letra, sem) {
+      return `tb_draft_${SHEET_ID}_${letra}_s${sem}`;
     }
 
-    function salvarRascunhoLocal() {
+    function salvarRascunhoLocal(letra) {
       if (!SHEET_ID || !state.data) return;
+      const tObj = state.data.treinos.find(t => t.letra === letra);
+      const sem = getSemanaDoTreino(letra, tObj?.exercicios);
       try {
-        localStorage.setItem(draftKey(), JSON.stringify({
-          treinos: state.data.treinos,
+        localStorage.setItem(draftKey(letra, sem), JSON.stringify({
+          exercicios: tObj?.exercicios || [],
           loadMode: state.loadMode,
           plateConfig: state.plateConfig,
           plateMeta: state.plateMeta,
@@ -1058,37 +1133,29 @@
 
     function aplicarRascunhoLocal() {
       if (!SHEET_ID || !state.data) return;
-      try {
-        const raw = localStorage.getItem(draftKey());
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        const savedTreinos = Array.isArray(parsed) ? parsed : parsed?.treinos;
-        if (Array.isArray(savedTreinos)) {
-          savedTreinos.forEach(st => {
-            const targetT = state.data.treinos.find(t => t.letra === st.letra);
-            if (!targetT) return;
-            (st.exercicios || []).forEach(se => {
-              const targetE = targetT.exercicios.find(e => e.ordem === se.ordem);
-              if (!targetE || !se.semanas) return;
-              [1,2,3,4].forEach(w => {
-                if (se.semanas[w]) targetE.semanas[w] = se.semanas[w];
-              });
-            });
+      state.data.treinos.forEach(t => {
+        const sem = getSemanaDoTreino(t.letra, t.exercicios);
+        try {
+          const raw = localStorage.getItem(draftKey(t.letra, sem));
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          (parsed.exercicios || []).forEach(se => {
+            const targetE = t.exercicios.find(e => e.ordem === se.ordem);
+            if (!targetE || !se.semanas) return;
+            if (se.semanas[sem]) targetE.semanas[sem] = se.semanas[sem];
           });
-        }
-        if (!Array.isArray(parsed) && parsed) {
           if (parsed.loadMode) state.loadMode = { ...state.loadMode, ...parsed.loadMode };
           if (parsed.plateConfig) state.plateConfig = { ...state.plateConfig, ...parsed.plateConfig };
           if (parsed.plateMeta) state.plateMeta = { ...state.plateMeta, ...parsed.plateMeta };
           if (parsed.postNotes) state.postNotes = { ...state.postNotes, ...parsed.postNotes };
-        }
-      } catch (e) {}
+        } catch (e) {}
+      });
     }
 
-    function getReferenciaHistorica(ex) {
+    function getReferenciaHistorica(ex, semAtual) {
       let refKg = null;
       let refReps = null;
-      for (let w = state.semana - 1; w >= 1; w--) {
+      for (let w = semAtual - 1; w >= 1; w--) {
         const arr = ex.semanas?.[w] || [];
         arr.forEach(s => {
           const k = Number(s.kg);
@@ -1104,20 +1171,20 @@
       return { refKg, refReps };
     }
 
-    function avaliarProgressaoSerieConfirmada(ex, setIdx) {
-      const ckKey = `${state.semana}_${ex.ordem}_${setIdx}`;
+    function avaliarProgressaoSerieConfirmada(ex, setIdx, semAtual) {
+      const ckKey = `${semAtual}_${ex.ordem}_${setIdx}`;
       if (!state.checkedSets[ckKey]) return null;
 
-      const sets = ex.semanas?.[state.semana] || [];
+      const sets = ex.semanas?.[semAtual] || [];
       const cur = sets[setIdx] || { kg: '', reps: '' };
       const curKg = Number(cur.kg);
       const curReps = Number(cur.reps);
-      const { refKg, refReps } = getReferenciaHistorica(ex);
+      const { refKg, refReps } = getReferenciaHistorica(ex, semAtual);
 
       let prevSameKg = refKg;
       let prevSameReps = refReps;
-      if (state.semana > 1 && ex.semanas?.[state.semana - 1]?.[setIdx]) {
-        const prevSet = ex.semanas[state.semana - 1][setIdx];
+      if (semAtual > 1 && ex.semanas?.[semAtual - 1]?.[setIdx]) {
+        const prevSet = ex.semanas[semAtual - 1][setIdx];
         if (!isNaN(Number(prevSet.kg)) && Number(prevSet.kg) > 0) prevSameKg = Number(prevSet.kg);
         if (!isNaN(Number(prevSet.reps)) && Number(prevSet.reps) > 0) prevSameReps = Number(prevSet.reps);
       }
@@ -1131,12 +1198,12 @@
       return null;
     }
 
-    function listarProgressõesTreino(treino) {
+    function listarProgressõesTreino(treino, semAtual) {
       const lista = [];
       if (!treino) return lista;
       treino.exercicios.forEach(ex => {
         for (let s = 0; s < ex.series; s++) {
-          const pr = avaliarProgressaoSerieConfirmada(ex, s);
+          const pr = avaliarProgressaoSerieConfirmada(ex, s, semAtual);
           if (pr) {
             lista.push({ ordem: ex.ordem, nome: ex.nome, detalhe: pr });
           }
@@ -1157,17 +1224,17 @@
         if (!json.ok) throw new Error(json.error || 'Erro ao ler planilha.');
 
         state.data = json;
-        state.semana = json.semanaAtiva || 1;
-        aplicarRascunhoLocal();
         if (json.treinos && json.treinos.length > 0) {
-          state.activeTab = json.treinos[0].letra;
+          state.activeSession = json.treinos[0].letra;
+          json.treinos.forEach(t => getSemanaDoTreino(t.letra, t.exercicios));
           if (json.treinos[0].exercicios.length > 0) {
             state.openCards[json.treinos[0].exercicios[0].ordem] = true;
             state.evoSelectedEx = json.treinos[0].exercicios[0].nome;
           }
         }
+        aplicarRascunhoLocal();
         document.getElementById('headerAluno').textContent = json.aluno || 'Aluno';
-        document.getElementById('subHeader').textContent = `${json.objetivo || 'Hipertrofia'} · Semana ${state.semana} de 4`;
+        document.getElementById('subHeader').textContent = json.objetivo || 'Consultoria Team Bertassoli';
         render();
       } catch (err) {
         document.getElementById('appMain').innerHTML =
@@ -1175,7 +1242,7 @@
       }
     }
 
-    function atualizarProgressoSessao(treino) {
+    function atualizarProgressoSessao(treino, semAtual) {
       const el = document.getElementById('sessionProgress');
       if (!el || !treino) return;
       let totalSets = 0;
@@ -1183,46 +1250,58 @@
       treino.exercicios.forEach(ex => {
         totalSets += ex.series;
         for (let s = 0; s < ex.series; s++) {
-          if (state.checkedSets[`${state.semana}_${ex.ordem}_${s}`]) doneSets++;
+          if (state.checkedSets[`${semAtual}_${ex.ordem}_${s}`]) doneSets++;
         }
       });
-      const prCount = listarProgressõesTreino(treino).length;
-      el.innerHTML = `Progresso de <strong>${treino.titulo}</strong>: <strong>${doneSets}/${totalSets}}</strong> séries · <strong>${prCount}</strong> progressão(ões)`;
+      const prCount = listarProgressõesTreino(treino, semAtual).length;
+      el.innerHTML = `Progresso de <strong>${treino.titulo}</strong> (Sem. ${semAtual}): <strong>${doneSets}/${totalSets}</strong> séries · <strong>${prCount}</strong> PR(s)`;
+    }
+
+    function mudarSecao(navId) {
+      state.activeNav = navId;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.id === `nav-${navId}`);
+      });
+      render();
     }
 
     function render() {
       const data = state.data;
       if (!data) return;
 
-      document.getElementById('subHeader').textContent = `${data.objetivo || 'Hipertrofia'} · Semana ${state.semana} de 4`;
-
-      const tabsBar = document.getElementById('tabsBar');
-      let tabsHtml = '';
-      data.treinos.forEach(t => {
-        const act = state.activeTab === t.letra ? 'active' : '';
-        tabsHtml += `<button class="tab-btn ${act}" onclick="mudarAba('${t.letra}')">${t.titulo}</button>`;
-      });
-      tabsHtml += `<button class="tab-btn ${state.activeTab === 'EVO' ? 'active' : ''}" onclick="mudarAba('EVO')">EVOLUÇÃO</button>`;
-      tabsBar.innerHTML = tabsHtml;
-
+      const actionArea = document.getElementById('treinoActionArea');
       const main = document.getElementById('appMain');
-      const footer = document.getElementById('footerBar');
 
-      if (state.activeTab === 'EVO') {
-        footer.style.display = 'none';
+      if (state.activeNav === 'hoje') {
+        actionArea.style.display = 'none';
+        renderHoje(main, data);
+        return;
+      }
+
+      if (state.activeNav === 'evolucao') {
+        actionArea.style.display = 'none';
         renderEvolucao(main, data);
         return;
       }
 
-      const treino = data.treinos.find(t => t.letra === state.activeTab) || data.treinos[0];
+      if (state.activeNav === 'coach') {
+        actionArea.style.display = 'none';
+        renderCoach(main, data);
+        return;
+      }
+
+      // Aba 'treino'
+      const treino = data.treinos.find(t => t.letra === state.activeSession) || data.treinos[0];
       if (!treino) {
-        footer.style.display = 'none';
+        actionArea.style.display = 'none';
         main.innerHTML = '<div class="center-msg">Nenhum exercício cadastrado nesta ficha ainda.</div>';
         return;
       }
 
-      footer.style.display = 'flex';
-      atualizarProgressoSessao(treino);
+      const semAtual = getSemanaDoTreino(treino.letra, treino.exercicios);
+      actionArea.style.display = 'flex';
+      atualizarProgressoSessao(treino, semAtual);
+
       const diaTxt = treino.dia ? ` · ${treino.dia}` : '';
       const isEditing = state.workoutStarted;
       const disAttr = isEditing ? '' : 'disabled';
@@ -1238,15 +1317,17 @@
         ? `● EM TREINO · ${formatClock(state.workoutElapsedSec)}`
         : (state.workoutElapsedSec > 0 ? `▶ RETOMAR (${formatClock(state.workoutElapsedSec)})` : '▶ INICIAR TREINO');
 
+      const chipsHtml = data.treinos.map(t => {
+        const act = t.letra === treino.letra ? 'active' : '';
+        return `<button class="chip-btn ${act}" onclick="selecionarSessao('${t.letra}')">${t.titulo}</button>`;
+      }).join('');
+
       let html = `
+        <div class="session-chips">${chipsHtml}</div>
         <div class="session-hero">
           <div class="hero-top">
             <span class="hero-kicker">${treino.titulo}${diaTxt}</span>
-            <div class="week-selector">
-              <select onchange="mudarSemana(this.value)">
-                ${[1,2,3,4].map(w => `<option value="${w}" ${state.semana === w ? 'selected' : ''}>SEMANA ${w} DE 4</option>`).join('')}
-              </select>
-            </div>
+            <span class="hero-week-badge">SEMANA ${semAtual}</span>
           </div>
           <h2 class="hero-title">${treino.foco || data.objetivo}</h2>
           <div class="hero-meta-row">
@@ -1274,10 +1355,10 @@
         const descLimpo = formatDescansoDisplay(ex.descanso);
         const mode = state.loadMode[ex.ordem] || 'kg';
         const plateUnit = state.plateConfig[ex.ordem]?.plateKg || 5;
-        const sets = (ex.semanas && ex.semanas[state.semana]) ? ex.semanas[state.semana] : [];
-        const noteKey = `${state.semana}_${ex.ordem}`;
+        const sets = (ex.semanas && ex.semanas[semAtual]) ? ex.semanas[semAtual] : [];
+        const noteKey = `${semAtual}_${ex.ordem}`;
         const postNoteVal = state.postNotes[noteKey] || '';
-        const { refKg } = getReferenciaHistorica(ex);
+        const { refKg } = getReferenciaHistorica(ex, semAtual);
 
         const temAquec = ex.aquec50 && ex.aquec50 !== '—' && ex.aquec50 !== '-';
         const temReconh = ex.reconh70 && ex.reconh70 !== '—' && ex.reconh70 !== '-';
@@ -1287,10 +1368,10 @@
         let setsRows = '';
         for (let s = 0; s < ex.series; s++) {
           const st = sets[s] || { kg: '', reps: '' };
-          const ckKey = `${state.semana}_${ex.ordem}_${s}`;
+          const ckKey = `${semAtual}_${ex.ordem}_${s}`;
           const isDone = !!state.checkedSets[ckKey];
           if (isDone) doneInEx++;
-          const prMsg = avaliarProgressaoSerieConfirmada(ex, s);
+          const prMsg = avaliarProgressaoSerieConfirmada(ex, s, semAtual);
           if (prMsg) exPrCount++;
 
           if (mode === 'plate') {
@@ -1301,7 +1382,7 @@
                 <input class="set-input" type="number" min="0" step="1" inputmode="numeric"
                   placeholder="Placa" ${disAttr}
                   value="${pm.placa !== '' ? pm.placa : ''}"
-                  onchange="atualizarPlacaSet('${treino.letra}}', '${ex.ordem}', ${s}, 'placa', this.value)" />
+                  onchange="atualizarPlacaSet('${treino.letra}', '${ex.ordem}', ${s}, 'placa', this.value)" />
                 <input class="set-input" type="number" step="0.5" inputmode="decimal"
                   placeholder="+ kg" ${disAttr}
                   value="${pm.extraKg !== '' ? pm.extraKg : ''}"
@@ -1396,7 +1477,7 @@
               ${setsRows}
               <div class="post-note-box">
                 <label class="post-note-label" for="note_${ex.ordem}">Observação pós-exercício</label>
-                <textarea class="post-note-input" id="note_${ex.ordem}}" rows="2" ${disAttr}
+                <textarea class="post-note-input" id="note_${ex.ordem}" rows="2" ${disAttr}
                   placeholder="Sensação, amplitude, falha ou ajuste do exercício..."
                   onchange="atualizarObsPos('${ex.ordem}', this.value)">${postNoteVal}</textarea>
               </div>
@@ -1406,6 +1487,94 @@
       });
 
       main.innerHTML = html;
+    }
+
+    function renderHoje(container, data) {
+      const treino = data.treinos.find(t => t.letra === state.activeSession) || data.treinos[0];
+      if (!treino) {
+        container.innerHTML = '<div class="center-msg">Nenhum treino disponível.</div>';
+        return;
+      }
+      const semAtual = getSemanaDoTreino(treino.letra, treino.exercicios);
+      const totalEx = treino.exercicios.length;
+      const totalSer = treino.exercicios.reduce((a, b) => a + (Number(b.series) || 0), 0);
+      const estMin = Math.max(25, Math.round(totalSer * 2.5));
+
+      const ctaLabel = state.workoutStarted
+        ? `● EM TREINO · ${formatClock(state.workoutElapsedSec)}`
+        : (state.workoutElapsedSec > 0 ? `▶ RETOMAR TREINO (${formatClock(state.workoutElapsedSec)})` : '▶ INICIAR TREINO');
+
+      const exPreviewHtml = treino.exercicios.map(ex => {
+        const { refKg } = getReferenciaHistorica(ex, semAtual);
+        const repsLimpo = formatRepsDisplay(ex.reps);
+        return `
+          <div class="today-ex-item">
+            <div>
+              <div class="today-ex-name">${ex.ordem} · ${ex.nome}</div>
+              <div class="today-ex-spec">${ex.series}× ${repsLimpo} · ${ex.rir}</div>
+            </div>
+            <div class="today-ex-ref">${refKg !== null ? refKg + ' KG' : 'BASE'}</div>
+          </div>
+        `;
+      }).join('');
+
+      const primeiraObs = (treino.exercicios.find(e => e.obs)?.obs) ||
+        'Controle a fase excêntrica em cada série válida e registre carga e repetições ao concluir.';
+
+      container.innerHTML = `
+        <div class="today-hero">
+          <div class="today-kicker">SEMANA ${semAtual} · ${treino.titulo}${treino.dia ? ' · ' + treino.dia : ''}</div>
+          <h1 class="today-title">${treino.foco || data.objetivo}</h1>
+          <div class="today-sub">${totalEx} exercícios · cerca de ${estMin} min</div>
+          <button id="todayCtaBtn" class="btn-primary-cta ${state.workoutStarted ? 'running' : ''}" onclick="abrirTreinoEIniciar()">${ctaLabel}</button>
+        </div>
+        <div class="evo-kicker" style="margin:14px 2px 8px;">HOJE NO TREINO</div>
+        ${exPreviewHtml}
+        <div class="coach-note-card">
+          <div class="coach-note-lbl">NOTA DO COACH · TEAM BERTASSOLI</div>
+          <div class="coach-note-txt">${primeiraObs}</div>
+        </div>
+      `;
+    }
+
+    function abrirTreinoEIniciar() {
+      mudarSecao('treino');
+      if (!state.workoutStarted) {
+        iniciarOuPausarTreino();
+      }
+    }
+
+    function renderCoach(container, data) {
+      const notesList = [];
+      (data.treinos || []).forEach(t => {
+        const sem = getSemanaDoTreino(t.letra, t.exercicios);
+        (t.exercicios || []).forEach(ex => {
+          const obsPost = state.postNotes[`${sem}_${ex.ordem}`];
+          if (obsPost && obsPost.trim()) {
+            notesList.push({ treino: t.titulo, ex: ex.nome, texto: obsPost.trim() });
+          }
+          if (ex.obs && ex.obs.trim()) {
+            notesList.push({ treino: t.titulo, ex: ex.nome, texto: `Orientação: ${ex.obs.trim()}` });
+          }
+        });
+      });
+
+      const itemsHtml = notesList.length > 0
+        ? notesList.map(n => `
+            <div class="coach-note-card" style="margin-top:0; margin-bottom:10px;">
+              <div class="coach-note-lbl">${n.treino} · ${n.ex}</div>
+              <div class="coach-note-txt">${n.texto}</div>
+            </div>
+          `).join('')
+        : '<div class="center-msg">Nenhuma observação registrada nesta sessão ainda.</div>';
+
+      container.innerHTML = `
+        <div class="evo-card">
+          <div class="evo-kicker">ACOMPANHAMENTO DO COACH</div>
+          <div class="today-sub" style="margin-top:4px;">Orientações da ficha e suas observações pós-exercício da sessão.</div>
+        </div>
+        ${itemsHtml}
+      `;
     }
 
     function coletarTodosExercicios() {
@@ -1525,13 +1694,8 @@
       render();
     }
 
-    function mudarAba(letra) {
-      state.activeTab = letra;
-      render();
-    }
-
-    function mudarSemana(w) {
-      state.semana = Number(w) || 1;
+    function selecionarSessao(letra) {
+      state.activeSession = letra;
       render();
     }
 
@@ -1554,35 +1718,38 @@
       if (!state.workoutStarted) return;
       state.loadMode[ordem] = novoModo;
       if (!state.plateConfig[ordem]) state.plateConfig[ordem] = { plateKg: 5 };
-      salvarRascunhoLocal();
+      salvarRascunhoLocal(state.activeSession);
       render();
     }
 
     function ajustarValorPlaca(ordem, kgPorPlaca) {
       if (!state.workoutStarted) return;
       state.plateConfig[ordem] = { plateKg: kgPorPlaca };
-      const treino = state.data?.treinos.find(t => t.letra === state.activeTab);
+      const treino = state.data?.treinos.find(t => t.letra === state.activeSession);
+      const semAtual = getSemanaDoTreino(treino.letra, treino.exercicios);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (ex) {
-        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
+        if (!ex.semanas[semAtual]) ex.semanas[semAtual] = [];
         for (let s = 0; s < ex.series; s++) {
-          const pm = state.plateMeta[`${state.semana}_${ordem}_${s}`];
+          const pm = state.plateMeta[`${semAtual}_${ordem}_${s}`];
           if (pm && (pm.placa !== '' || pm.extraKg !== '')) {
             const pl = Number(pm.placa) || 0;
             const ad = Number(pm.extraKg) || 0;
-            ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
-            ex.semanas[state.semana][s].kg = Math.round((pl * kgPorPlaca + ad) * 10) / 10;
+            ex.semanas[semAtual][s] = ex.semanas[semAtual][s] || { kg: '', reps: '' };
+            ex.semanas[semAtual][s].kg = Math.round((pl * kgPorPlaca + ad) * 10) / 10;
           }
         }
       }
-      salvarRascunhoLocal();
+      salvarRascunhoLocal(treino.letra);
       render();
       showToast(`Placa definida em ${String(kgPorPlaca).replace('.', ',')} kg`);
     }
 
     function atualizarPlacaSet(letra, ordem, setIdx, campo, valor) {
       if (!state.workoutStarted) return;
-      const ckKey = `${state.semana}_${ordem}_${setIdx}`;
+      const treino = state.data.treinos.find(t => t.letra === letra);
+      const semAtual = getSemanaDoTreino(letra, treino?.exercicios);
+      const ckKey = `${semAtual}_${ordem}_${setIdx}`;
       if (!state.plateMeta[ckKey]) state.plateMeta[ckKey] = { placa: '', extraKg: '' };
       state.plateMeta[ckKey][campo] = valor === '' ? '' : Number(valor);
 
@@ -1593,46 +1760,47 @@
         ? ''
         : Math.round((pl * plateUnit + ad) * 10) / 10;
 
-      const treino = state.data.treinos.find(t => t.letra === letra);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (ex) {
-        if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
-        ex.semanas[state.semana][setIdx] = ex.semanas[state.semana][setIdx] || { kg: '', reps: '' };
-        ex.semanas[state.semana][setIdx].kg = totalKg;
+        if (!ex.semanas[semAtual]) ex.semanas[semAtual] = [];
+        ex.semanas[semAtual][setIdx] = ex.semanas[semAtual][setIdx] || { kg: '', reps: '' };
+        ex.semanas[semAtual][setIdx].kg = totalKg;
       }
-      salvarRascunhoLocal();
+      salvarRascunhoLocal(letra);
     }
 
     function atualizarSet(letra, ordem, setIdx, campo, valor) {
       if (!state.workoutStarted) return;
       const treino = state.data.treinos.find(t => t.letra === letra);
+      const semAtual = getSemanaDoTreino(letra, treino?.exercicios);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (!ex) return;
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
-      ex.semanas[state.semana][setIdx] = ex.semanas[state.semana][setIdx] || { kg: '', reps: '' };
-      ex.semanas[state.semana][setIdx][campo] = valor === '' ? '' : Number(valor);
-      salvarRascunhoLocal();
+      if (!ex.semanas[semAtual]) ex.semanas[semAtual] = [];
+      ex.semanas[semAtual][setIdx] = ex.semanas[semAtual][setIdx] || { kg: '', reps: '' };
+      ex.semanas[semAtual][setIdx][campo] = valor === '' ? '' : Number(valor);
+      salvarRascunhoLocal(letra);
     }
 
     function repetirSerie1(letra, ordem) {
       if (!state.workoutStarted) return;
       const treino = state.data.treinos.find(t => t.letra === letra);
+      const semAtual = getSemanaDoTreino(letra, treino?.exercicios);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (!ex) return;
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
-      const s1 = ex.semanas[state.semana][0] || { kg: '', reps: '' };
-      const pm1 = state.plateMeta[`${state.semana}_${ordem}_0`];
+      if (!ex.semanas[semAtual]) ex.semanas[semAtual] = [];
+      const s1 = ex.semanas[semAtual][0] || { kg: '', reps: '' };
+      const pm1 = state.plateMeta[`${semAtual}_${ordem}_0`];
 
       for (let s = 1; s < ex.series; s++) {
-        ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
+        ex.semanas[semAtual][s] = ex.semanas[semAtual][s] || { kg: '', reps: '' };
         if (s1.kg !== '' && s1.kg !== undefined) {
-          ex.semanas[state.semana][s].kg = s1.kg;
+          ex.semanas[semAtual][s].kg = s1.kg;
         }
         if (pm1 && (pm1.placa !== '' || pm1.extraKg !== '')) {
-          state.plateMeta[`${state.semana}_${ordem}_${s}`] = { ...pm1 };
+          state.plateMeta[`${semAtual}_${ordem}_${s}`] = { ...pm1 };
         }
       }
-      salvarRascunhoLocal();
+      salvarRascunhoLocal(letra);
       render();
       showToast('Carga da Série 1 repetida nas demais séries!');
     }
@@ -1640,34 +1808,37 @@
     function puxarBase(letra, ordem) {
       if (!state.workoutStarted) return;
       const treino = state.data.treinos.find(t => t.letra === letra);
+      const semAtual = getSemanaDoTreino(letra, treino?.exercicios);
       const ex = treino?.exercicios.find(e => e.ordem === ordem);
       if (!ex) return;
 
       let refSets = null;
-      if (state.semana > 1 && ex.semanas[state.semana - 1]) {
-        const ant = ex.semanas[state.semana - 1];
+      if (semAtual > 1 && ex.semanas[semAtual - 1]) {
+        const ant = ex.semanas[semAtual - 1];
         if (ant.some(s => s.kg !== '' || s.reps !== '')) refSets = ant;
       }
 
-      if (!ex.semanas[state.semana]) ex.semanas[state.semana] = [];
+      if (!ex.semanas[semAtual]) ex.semanas[semAtual] = [];
       for (let s = 0; s < ex.series; s++) {
-        ex.semanas[state.semana][s] = ex.semanas[state.semana][s] || { kg: '', reps: '' };
+        ex.semanas[semAtual][s] = ex.semanas[semAtual][s] || { kg: '', reps: '' };
         if (refSets && refSets[s]) {
-          ex.semanas[state.semana][s].kg = refSets[s].kg;
-          ex.semanas[state.semana][s].reps = refSets[s].reps;
+          ex.semanas[semAtual][s].kg = refSets[s].kg;
+          ex.semanas[semAtual][s].reps = refSets[s].reps;
         } else if (ex.baseAnterior !== null) {
-          ex.semanas[state.semana][s].kg = ex.baseAnterior;
+          ex.semanas[semAtual][s].kg = ex.baseAnterior;
         }
       }
-      salvarRascunhoLocal();
+      salvarRascunhoLocal(letra);
       render();
       showToast('Cargas anteriores preenchidas!');
     }
 
     function atualizarObsPos(ordem, texto) {
       if (!state.workoutStarted) return;
-      state.postNotes[`${state.semana}_${ordem}`] = texto;
-      salvarRascunhoLocal();
+      const treino = state.data?.treinos.find(t => t.letra === state.activeSession);
+      const semAtual = getSemanaDoTreino(treino?.letra || 'A', treino?.exercicios);
+      state.postNotes[`${semAtual}_${ordem}`] = texto;
+      salvarRascunhoLocal(treino?.letra || 'A');
     }
 
     function selecionarPercepcaoTreino(nivel) {
@@ -1687,28 +1858,18 @@
     }
 
     function obterDadosStickerTreino() {
-      const treino = state.data?.treinos.find(t => t.letra === state.activeTab) || state.data?.treinos[0];
+      const treino = state.data?.treinos.find(t => t.letra === state.activeSession) || state.data?.treinos[0];
+      const semAtual = getSemanaDoTreino(treino?.letra || 'A', treino?.exercicios);
       let volumeTotalKg = 0;
       let seriesFeitas = 0;
       let melhorPR = null;
 
       (treino?.exercicios || []).forEach(ex => {
-        const sets = ex.semanas?.[state.semana] || [];
-        let refKg = null;
-        for (let w = state.semana - 1; w >= 1; w--) {
-          const arr = ex.semanas?.[w] || [];
-          arr.forEach(s => {
-            const k = Number(s.kg);
-            if (!isNaN(k) && k > 0 && (refKg === null || k > refKg)) refKg = k;
-          });
-          if (refKg !== null) break;
-        }
-        if (refKg === null && ex.baseAnterior !== null && !isNaN(Number(ex.baseAnterior))) {
-          refKg = Number(ex.baseAnterior);
-        }
+        const sets = ex.semanas?.[semAtual] || [];
+        const { refKg } = getReferenciaHistorica(ex, semAtual);
 
         for (let s = 0; s < ex.series; s++) {
-          const ck = state.checkedSets[`${state.semana}_${ex.ordem}_${s}`];
+          const ck = state.checkedSets[`${semAtual}_${ex.ordem}_${s}`];
           const st = sets[s] || {};
           const kg = Number(st.kg) || 0;
           const reps = Number(st.reps) || 0;
@@ -1725,7 +1886,7 @@
         }
       });
 
-      const prCount = listarProgressõesTreino(treino).length;
+      const prCount = listarProgressõesTreino(treino, semAtual).length;
       const nomeTreino = (treino?.foco || treino?.titulo || state.data?.objetivo || 'TREINO').trim();
       const dados = {
         treino: nomeTreino,
@@ -1752,7 +1913,7 @@
     async function compartilharSticker() {
       if (typeof compartilharStickerTreino !== 'function') return;
       const dados = obterDadosStickerTreino();
-      const res = await compartilharStickerTreino(dados, `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`);
+      const res = await compartilharStickerTreino(dados, `team-bertassoli-sticker-${state.activeSession.toLowerCase()}.png`);
       if (res === 'baixado') {
         showToast('Sticker PNG salvo! Cole sobre sua foto no Instagram.');
       }
@@ -1761,7 +1922,7 @@
     async function baixarSticker() {
       if (typeof baixarStickerTreino !== 'function') return;
       const dados = obterDadosStickerTreino();
-      await baixarStickerTreino(dados, `team-bertassoli-sticker-${state.activeTab.toLowerCase()}.png`);
+      await baixarStickerTreino(dados, `team-bertassoli-sticker-${state.activeSession.toLowerCase()}.png`);
       showToast('Sticker PNG salvo! Cole sobre sua foto no Instagram.');
     }
 
@@ -1776,11 +1937,12 @@
       }
 
       try {
-        const treino = state.data.treinos.find(t => t.letra === state.activeTab);
+        const treino = state.data.treinos.find(t => t.letra === state.activeSession) || state.data.treinos[0];
+        const semAtual = getSemanaDoTreino(treino.letra, treino.exercicios);
         const registros = (treino?.exercicios || []).map(ex => ({
           rowCargas: ex.rowCargas,
-          sets: ex.semanas[state.semana] || [],
-          observacaoPosExercicio: state.postNotes[`${state.semana}_${ex.ordem}`] || ''
+          sets: ex.semanas[semAtual] || [],
+          observacaoPosExercicio: state.postNotes[`${semAtual}_${ex.ordem}`] || ''
         }));
 
         const res = await fetch(API_URL, {
@@ -1789,7 +1951,7 @@
           body: JSON.stringify({
             action: 'save_week',
             id: SHEET_ID,
-            semana: state.semana,
+            semana: semAtual,
             autoReset: true,
             duracaoSegundos: state.workoutElapsedSec,
             percepcaoTreino: state.sessionRpe,
@@ -1799,7 +1961,11 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Falha ao salvar.');
 
-        try { localStorage.removeItem(draftKey()); } catch (e) {}
+        try { localStorage.removeItem(draftKey(treino.letra, semAtual)); } catch (e) {}
+        // Avança apenas a semana daquele treino específico após concluir e salvar
+        if (semAtual < 4) {
+          state.sessionWeekMap[treino.letra] = semAtual + 1;
+        }
         showToast(json.message || 'Treino finalizado e salvo na ficha!', 3600);
         render();
         await abrirResumoFinal();
